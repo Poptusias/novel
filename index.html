@@ -1,862 +1,142 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="white-yellow">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poptusias — Koleksi Novel Fantasi Pilihan</title>
-  <meta name="description" content="Kurasi novel fantasi terbaik karya J.R.R. Tolkien, George R.R. Martin, C.S. Lewis, dan J.K. Rowling oleh Poptusias." />
-
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <title>Rak Koleksi Novel Fantasi Pilihan — Poptusias</title>
+  <meta name="description" content="Geser ke samping untuk melihat koleksi tiap penulis, atau klik Beli Sekarang." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
+    tailwind.config = { theme: { extend: { fontFamily: { grotesk: ['"Space Grotesk"', 'sans-serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'], monoSpec: ['"Space Mono"', 'monospace'] } } } };
   </script>
-
   <style>
-    :root,
-    [data-theme="white-yellow"] {
-      --bg-page: #F7F6F1;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #EFECE4;
-      --border-color: #111111;
-      --text-main: #111111;
-      --text-muted: #52524E;
-      --accent-bg: #FFD23F;
-      --accent-text: #111111;
-      --btn-primary-bg: #111111;
-      --btn-primary-text: #FFD23F;
-      --btn-primary-hover-bg: #FFD23F;
-      --btn-primary-hover-text: #111111;
-      --shadow-hard: 4px 4px 0px #111111;
-      --shadow-hard-sm: 2px 2px 0px #111111;
-    }
-
-    [data-theme="black-white"] {
-      --bg-page: #0E0E0E;
-      --bg-surface: #171717;
-      --bg-subtle: #222222;
-      --border-color: #F5F5F5;
-      --text-main: #F5F5F5;
-      --text-muted: #A8A8A8;
-      --accent-bg: #FFFFFF;
-      --accent-text: #0E0E0E;
-      --btn-primary-bg: #F5F5F5;
-      --btn-primary-text: #0E0E0E;
-      --btn-primary-hover-bg: #FFFFFF;
-      --btn-primary-hover-text: #0E0E0E;
-      --shadow-hard: 4px 4px 0px #F5F5F5;
-      --shadow-hard-sm: 2px 2px 0px #F5F5F5;
-    }
-
-    [data-theme="white-black"] {
-      --bg-page: #FFFFFF;
-      --bg-surface: #FAFAFA;
-      --bg-subtle: #F0F0F0;
-      --border-color: #0A0A0A;
-      --text-main: #0A0A0A;
-      --text-muted: #555555;
-      --accent-bg: #0A0A0A;
-      --accent-text: #FFFFFF;
-      --btn-primary-bg: #0A0A0A;
-      --btn-primary-text: #FFFFFF;
-      --btn-primary-hover-bg: #262626;
-      --btn-primary-hover-text: #FFFFFF;
-      --shadow-hard: 4px 4px 0px #0A0A0A;
-      --shadow-hard-sm: 2px 2px 0px #0A0A0A;
-    }
-
-    * {
-      box-sizing: border-box;
-      border-radius: 0px !important;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      padding: 0;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .neo-box {
-      background-color: var(--bg-surface);
-      border: 2px solid var(--border-color);
-      box-shadow: var(--shadow-hard);
-    }
-
-    .neo-btn {
-      border: 2px solid var(--border-color);
-      box-shadow: var(--shadow-hard-sm);
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .neo-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px var(--border-color);
-    }
-
-    .neo-btn-accent {
-      background-color: var(--accent-bg);
-      color: var(--accent-text);
-    }
-
-    .neo-btn-primary {
-      background-color: var(--btn-primary-bg);
-      color: var(--btn-primary-text);
-    }
-
-    .neo-btn-primary:hover {
-      background-color: var(--btn-primary-hover-bg);
-      color: var(--btn-primary-hover-text);
-    }
-
-    .neo-input {
-      background-color: var(--bg-surface);
-      color: var(--text-main);
-      border: 2px solid var(--border-color);
-      outline: none;
-    }
-
-    .neo-input:focus {
-      box-shadow: var(--shadow-hard-sm);
-    }
-
-    .shelf-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding-bottom: 10px;
-      padding-right: 4px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .shelf-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .book-card {
-      flex: 0 0 calc(50% - 6px);
-      min-width: calc(50% - 6px);
-      scroll-snap-align: start;
-      background-color: var(--bg-surface);
-      border: 2px solid var(--border-color);
-      box-shadow: var(--shadow-hard);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease;
-    }
-
-    @media (min-width: 768px) {
-      .shelf-track {
-        gap: 16px;
-      }
-      .book-card {
-        flex: 0 0 calc(33.333% - 11px);
-        min-width: calc(33.333% - 11px);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .book-card {
-        flex: 0 0 calc(25% - 12px);
-        min-width: calc(25% - 12px);
-      }
-    }
-
-    .book-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .cover-wrapper {
-      aspect-ratio: 3 / 4;
-      width: 100%;
-      border-bottom: 2px solid var(--border-color);
-      overflow: hidden;
-      position: relative;
-      background-color: var(--bg-subtle);
-    }
-
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .slide-progress-bg {
-      height: 5px;
-      width: 100%;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .slide-progress-fill {
-      height: 100%;
-      background-color: var(--accent-bg);
-      transition: width 0.15s ease, transform 0.15s ease;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    :root, [data-theme="white-yellow"] { --bg-page: #F7F6F1; --bg-surface: #FFFFFF; --bg-subtle: #EFECE4; --bg-studio: #ECE9E0; --ink-main: #111111; --ink-muted: #525252; --border-main: #111111; --shadow-main: #111111; --accent-bg: #FFD23F; --accent-fg: #111111; --btn-bg: #111111; --btn-fg: #FFD23F; --hero-bg: #FF5722; --hero-fg: #FFFFFF; }
+    [data-theme="black-white"] { --bg-page: #0F0F0F; --bg-surface: #1A1A1A; --bg-subtle: #242424; --bg-studio: #141414; --ink-main: #F5F5F5; --ink-muted: #A3A3A3; --border-main: #F5F5F5; --shadow-main: #F5F5F5; --accent-bg: #FFFFFF; --accent-fg: #0F0F0F; --btn-bg: #FFFFFF; --btn-fg: #0F0F0F; --hero-bg: #FF5722; --hero-fg: #FFFFFF; }
+    [data-theme="white-black"] { --bg-page: #FAFAFA; --bg-surface: #FFFFFF; --bg-subtle: #EFEFEF; --bg-studio: #EAEAEA; --ink-main: #111111; --ink-muted: #555555; --border-main: #111111; --shadow-main: #111111; --accent-bg: #111111; --accent-fg: #FFFFFF; --btn-bg: #111111; --btn-fg: #FFFFFF; --hero-bg: #FF5722; --hero-fg: #FFFFFF; }
+    * { box-sizing: border-box; }
+    body { background-color: var(--bg-page); color: var(--ink-main); font-family: "Plus Jakarta Sans", sans-serif; margin: 0; overflow-x: hidden; }
+    .neo-box { background-color: var(--bg-surface); border: 3px solid var(--border-main); box-shadow: 5px 5px 0px var(--shadow-main); }
+    .neo-box-sm { background-color: var(--bg-surface); border: 2px solid var(--border-main); box-shadow: 3px 3px 0px var(--shadow-main); }
+    .neo-btn { border: 2px solid var(--border-main); box-shadow: 3px 3px 0px var(--shadow-main); font-family: "Space Grotesk", sans-serif; font-weight: 700; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; user-select: none; }
+    .neo-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--shadow-main); }
+    .neo-btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--shadow-main); }
+    .neo-btn-primary { background-color: var(--btn-bg); color: var(--btn-fg); }
+    .neo-btn-accent { background-color: var(--accent-bg); color: var(--accent-fg); }
+    .hero-standout-box { background-color: var(--hero-bg); color: var(--hero-fg); border: 3px solid var(--border-main); box-shadow: 6px 6px 0px var(--shadow-main); }
+    .author-tabs-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .author-tabs-strip::-webkit-scrollbar { display: none; }
+    .carousel-viewport { overflow: hidden; position: relative; border: 3px solid var(--border-main); box-shadow: 5px 5px 0px var(--shadow-main); background-color: var(--bg-surface); }
+    .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .carousel-slide { flex: 0 0 100%; width: 100%; min-height: 164px; position: relative; overflow: hidden; display: flex; align-items: center; }
+    @media (min-width: 768px) { .carousel-slide { min-height: 184px; } }
+    .slide-dot-pattern { position: absolute; inset: 0; background-image: radial-gradient(rgba(17,17,17,0.14) 1px, transparent 1px); background-size: 12px 12px; pointer-events: none; z-index: 1; }
+    .slide-overlay-right-img { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; object-fit: cover; object-position: center; pointer-events: none; z-index: 1; }
+    @media (min-width: 768px) { .slide-overlay-right-img { width: 50%; } }
+    .slide-overlay-full-img { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); object-fit: cover; object-position: center; filter: blur(4px) saturate(1.08); opacity: 0.42; pointer-events: none; z-index: 1; }
+    .slide-gradient-mask { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .slide-content-layer { position: relative; z-index: 3; width: 100%; padding: 16px 18px; }
+    @media (min-width: 768px) { .slide-content-layer { padding: 20px 24px; } }
+    .shelf-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 6px 12px 2px; scroll-padding-left: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    @media (min-width: 768px) { .shelf-track { gap: 12px; } }
+    .shelf-track::-webkit-scrollbar { display: none; }
+    .book-card { flex: 0 0 calc(46% - 5px); min-width: calc(46% - 5px); scroll-snap-align: start; background-color: var(--bg-surface); border: 3px solid var(--border-main); box-shadow: 4px 4px 0px var(--shadow-main); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    @media (min-width: 768px) { .book-card { flex: 0 0 calc(32% - 8px); min-width: calc(32% - 8px); } }
+    @media (min-width: 1024px) { .book-card { flex: 0 0 calc(25% - 9px); min-width: calc(25% - 9px); } }
+    .book-card:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5.5px 5.5px 0px var(--shadow-main); }
+    .book-cover-stage { aspect-ratio: 2 / 3; width: 100%; padding: 10px; background-color: var(--bg-studio); background-image: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 76%, rgba(0,0,0,0.08) 76.5%, rgba(0,0,0,0.03) 100%); border-bottom: 2px solid var(--border-main); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .book-real-cover-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(3px 4px 4px rgba(0,0,0,0.28)); display: block; transition: transform 0.16s ease; }
+    .book-card:hover .book-real-cover-img { transform: translateY(-2px) scale(1.02); }
+    .book-3d-mockup { height: 100%; aspect-ratio: 2 / 3; max-width: 100%; position: relative; display: flex; filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.34)); transition: transform 0.16s ease; }
+    .book-card:hover .book-3d-mockup { transform: translateY(-2px) rotate(-1deg) scale(1.02); }
+    .book-3d-board { width: 100%; height: 100%; border: 1.5px solid #111111; position: relative; overflow: hidden; background-color: #161616; z-index: 2; }
+    .book-3d-crease { position: absolute; inset: 0 auto 0 0; width: 7px; background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(255,255,255,0.24) 38%, rgba(0,0,0,0.38) 70%, transparent 100%); z-index: 3; pointer-events: none; }
+    .book-3d-page-edge { position: absolute; top: 2px; right: -4px; bottom: 2px; width: 4px; background: repeating-linear-gradient(90deg, #F7F5EE 0px, #F7F5EE 1px, #CFCAC0 1px, #CFCAC0 2px); border-top: 1.5px solid #111111; border-right: 1.5px solid #111111; border-bottom: 1.5px solid #111111; z-index: 1; }
+    .book-card-body { padding: 9px 10px 10px; flex: 1; display: flex; flex-direction: column; text-align: left; }
+    @media (min-width: 768px) { .book-card-body { padding: 11px 12px 12px; } }
+    .book-card-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; margin: 0; }
+    @media (min-width: 768px) { .book-card-title { font-size: 14px; } }
+    .book-card-subtitle { color: var(--ink-muted); font-size: 11px; line-height: 1.3; margin-top: 3px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-card-cta { margin-top: auto; width: 100%; padding: 7px 10px; font-size: 11.5px; font-weight: 700; line-height: 1.1; white-space: nowrap; text-align: center; display: block; }
+    .slide-progress-bg { height: 6px; background-color: var(--bg-subtle); border: 1.5px solid var(--border-main); overflow: hidden; }
+    .slide-progress-fill { height: 100%; background-color: var(--accent-bg); transition: width 0.15s ease; }
   </style>
 </head>
-<body data-theme="white-yellow" class="min-h-screen flex flex-col">
-
-  <!-- Top Navigation Bar -->
-  <header
-    style="background-color: var(--bg-surface); border-color: var(--border-color);"
-    class="sticky top-0 z-30 border-b-2 px-3.5 py-3 sm:px-6"
-  >
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <a
-          href="https://poptusias.carrd.co"
-          style="background-color: var(--bg-surface); color: var(--text-main);"
-          class="neo-btn px-2.5 py-1 text-xs font-mono"
-        >
-          ← poptusias.carrd.co
-        </a>
-        <span class="font-display font-bold text-base sm:text-lg tracking-tight">
-          POPTUSIAS
-        </span>
-      </div>
-
-      <!-- Visitor Theme Switcher -->
-      <div class="flex items-center gap-1" id="visitorThemeButtons">
-        <button type="button" data-theme-btn="white-yellow" onclick="switchVisitorTheme('white-yellow')" class="neo-btn px-2 py-1 text-[11px]">
-          Putih Kuning
-        </button>
-        <button type="button" data-theme-btn="black-white" onclick="switchVisitorTheme('black-white')" class="neo-btn px-2 py-1 text-[11px]">
-          Hitam Putih
-        </button>
-        <button type="button" data-theme-btn="white-black" onclick="switchVisitorTheme('white-black')" class="neo-btn px-2 py-1 text-[11px]">
-          Putih Hitam
-        </button>
-      </div>
+<body>
+  <header style="border-bottom: 3px solid var(--border-main); background-color: var(--bg-surface);">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="https://poptusias.carrd.co" target="_blank" rel="noopener noreferrer" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-3 py-1.5 text-xs inline-flex items-center gap-1.5 no-underline"><span>← Back to Home</span></a>
+      <button type="button" onclick="openSavedModal()" style="background-color: var(--accent-bg); color: var(--accent-fg);" class="neo-btn px-3 py-1.5 text-xs inline-flex items-center gap-1.5"><span>★ Tersimpan (<span id="savedCount">0</span>)</span></button>
     </div>
   </header>
-
-  <!-- Main Storefront -->
-  <main class="max-w-6xl w-full mx-auto px-3.5 py-5 sm:px-6 sm:py-7 flex-1">
-    <!-- Hero & Filter Container Box -->
-    <section class="neo-box p-4 sm:p-6 mb-8">
-      <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
-        Rak Koleksi Novel Fantasi Pilihan
-      </h1>
-      <p style="color: var(--text-muted);" class="text-xs sm:text-sm mt-1.5">
-        Geser ke samping untuk melihat koleksi tiap penulis, atau klik
-        <strong style="color: var(--text-main);">Cek Buku &amp; Harga</strong>.
-      </p>
-
-      <div class="mt-3 mb-4">
-        <span
-          id="catalogCounterBadge"
-          style="background-color: var(--bg-surface); border-color: var(--border-color);"
-          class="inline-block border-2 px-3 py-1 font-mono text-xs font-bold tracking-wider"
-        ></span>
-      </div>
-
-      <div id="authorFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
-
-      <input
-        id="catalogSearchInput"
-        type="text"
-        oninput="handleSearch(this.value)"
-        placeholder="Cari judul buku, penulis, atau edisi..."
-        class="neo-input w-full px-3.5 py-2.5 text-xs sm:text-sm"
-      />
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <section class="hero-standout-box p-4 sm:p-6 mb-5">
+      <h1 class="font-grotesk font-bold text-2xl sm:text-4xl tracking-tight leading-tight mb-2">Rak Koleksi Novel Fantasi Pilihan</h1>
+      <p class="text-xs sm:text-sm opacity-95 max-w-2xl mb-4 leading-relaxed">Geser ke samping untuk melihat koleksi tiap penulis, atau klik Beli Sekarang.</p>
+      <div id="authorTabs" class="author-tabs-strip mb-3"></div>
+      <input type="text" id="searchInput" placeholder="Cari judul buku, penulis, bahasa, atau toko..." oninput="searchQuery = this.value; renderShelves();" style="background-color: #FFFFFF; color: #111111; border-color: #111111;" class="w-full border-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none" />
     </section>
-
-    <!-- Horizontal Shelves Container -->
+    <section id="carouselSection" class="mb-7">
+      <div class="carousel-viewport" onmouseenter="pauseSlide()" onmouseleave="startSlide()" ontouchstart="touchStartX = event.touches[0].clientX; pauseSlide();" ontouchend="var d = event.changedTouches[0].clientX - touchStartX; if(Math.abs(d)>40) stepSlide(d<0?1:-1); startSlide();">
+        <div id="carouselTrack" class="carousel-track"></div>
+      </div>
+      <div class="flex items-center justify-between mt-2 px-0.5">
+        <div id="carouselDots" class="flex items-center gap-1.5"></div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="stepSlide(-1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-7 h-7 flex items-center justify-center text-xs">‹</button>
+          <button type="button" onclick="stepSlide(1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-7 h-7 flex items-center justify-center text-xs">›</button>
+        </div>
+      </div>
+    </section>
     <div id="shelvesContainer"></div>
   </main>
-
-  <!-- Footer -->
-  <footer
-    style="background-color: var(--bg-surface); border-color: var(--border-color);"
-    class="border-t-2 px-4 py-5 mt-8"
-  >
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
-      <span class="font-mono font-bold" style="color: var(--text-main);">POPTUSIAS — FANTASY ARCHIVE</span>
-      <span>Tautan afiliasi resmi untuk mendukung kurasi konten.</span>
+  <footer class="mt-10 py-6" style="border-top: 3px solid var(--border-main); background-color: var(--bg-surface);">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <span style="color: var(--ink-muted);">Katalog kurasi buku fantasi &amp; literatur pilihan.</span>
+      <span class="font-monoSpec font-bold">Crafted by Khatami for Poptusias</span>
     </div>
   </footer>
-
-  <!-- Book Detail Modal -->
-  <div
-    id="bookDetailModal"
-    class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
-    onclick="if(event.target === this) closeBookModal()"
-  >
-    <div
-      class="neo-box w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-6"
-      style="background-color: var(--bg-surface);"
-    >
-      <div id="bookDetailModalContent"></div>
+  <div id="bookDetailModal" onclick="if(event.target === this) closeBookModal()" class="hidden fixed inset-0 z-50 bg-black/60 p-3 sm:p-5 flex items-center justify-center overflow-y-auto">
+    <div class="neo-box w-full max-w-lg p-4 sm:p-6 my-auto" style="background-color: var(--bg-surface);"><div id="bookDetailModalContent"></div></div>
+  </div>
+  <div id="savedListModal" onclick="if(event.target === this) closeSavedModal()" class="hidden fixed inset-0 z-50 bg-black/60 p-3 sm:p-5 flex items-center justify-center overflow-y-auto">
+    <div class="neo-box w-full max-w-lg p-4 sm:p-6 my-auto" style="background-color: var(--bg-surface);">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-main);">
+        <h3 class="font-grotesk font-bold text-lg">★ Daftar Buku Tersimpan</h3>
+        <button type="button" onclick="closeSavedModal()" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1 text-xs">✕ Tutup</button>
+      </div>
+      <div id="savedListModalContent" class="space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
     </div>
   </div>
-
+  <script id="poptusias-data" type="application/json">{"theme":"white-yellow","heroTitle":"Rak Koleksi Novel Fantasi Pilihan","heroSubtitle":"Geser ke samping untuk melihat koleksi tiap penulis, atau klik Beli Sekarang.","shelves":[{"id":"sh-tolkien","author":"J.R.R. Tolkien","tagline":"Middle-earth Legendarium & High Fantasy Klasik"},{"id":"sh-martin","author":"George R.R. Martin","tagline":"Westeros & A Song of Ice and Fire"},{"id":"sh-lewis","author":"C.S. Lewis","tagline":"The Chronicles of Narnia — Dunia di Balik Lemari"},{"id":"sh-rowling","author":"J.K. Rowling","tagline":"Wizarding World & Seri Lengkap Harry Potter"}],"slides":[{"id":"sl-1","badge":"REKOMENDASI UTAMA","title":"Mulai Petualangan Middle-earth dari Urutan Terbaik","desc":"Koleksi lengkap karya J.R.R. Tolkien mulai dari The Hobbit hingga The Silmarillion edisi ilustrasi.","btnText":"Jelajahi Rak Tolkien →","url":"#shelf-tolkien","bgColor":"#FFD23F","overlayStyle":"gradient","imageUrl":""},{"id":"sl-2","badge":"KOLEKSI SPESIAL","title":"Intrik Politik & Naga di Dunia Westeros","desc":"Seluruh seri A Song of Ice and Fire serta sejarah dinasti Targaryen dalam Fire & Blood.","btnText":"Lihat Seri Westeros →","url":"#shelf-martin","bgColor":"#FFFFFF","overlayStyle":"gradient","imageUrl":""},{"id":"sl-3","badge":"EDISI KOLEKTOR","title":"Box Set Lengkap Narnia & Wizarding World","desc":"Pilihan hadiah terbaik dan edisi wajib punya untuk melengkapi rak buku fantasi di rumah.","btnText":"Cek Koleksi Lengkap →","url":"#shelf-lewis","bgColor":"#111111","overlayStyle":"blur","imageUrl":""}],"books":[{"id":"tolkien-1","title":"The Hobbit (Illustrated Edition)","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 345.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Titik masuk terbaik sebelum membaca trilogi The Lord of the Rings."},{"id":"tolkien-2","title":"The Fellowship of the Ring","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 245.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Buku pertama dari trilogi epik The Lord of the Rings."},{"id":"tolkien-3","title":"The Two Towers","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 245.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Buku kedua The Lord of the Rings — perpecahan persekutuan."},{"id":"tolkien-4","title":"The Return of the King","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 255.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Penutup megah peperangan melawan Sauron di Gondor & Mordor."},{"id":"tolkien-5","title":"The Silmarillion","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 420.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Mitologi penciptaan Arda dan kisah First Age Middle-earth."},{"id":"tolkien-6","title":"The Children of Húrin","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 310.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Tragedi heroik Túrin Turambar yang disunting oleh Christopher Tolkien."},{"id":"tolkien-7","title":"Beren and Lúthien","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 320.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Kisah cinta legendaris antara manusia fana dan putri peri di First Age."},{"id":"tolkien-8","title":"The Fall of Gondolin","author":"J.R.R. Tolkien","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 325.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Kejatuhan kota tersembunyi Gondolin dalam perang besar melawan Morgoth."},{"id":"martin-1","title":"A Game of Thrones","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 235.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Buku pertama seri A Song of Ice and Fire."},{"id":"martin-2","title":"A Clash of Kings","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 245.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Perang Lima Raja memperebutkan Iron Throne."},{"id":"martin-3","title":"A Storm of Swords","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 265.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Buku ketiga dengan alur paling dramatis di seluruh seri Westeros."},{"id":"martin-4","title":"A Feast for Crows","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 245.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Dampak peperangan di King’s Landing, Dorne, dan Iron Islands."},{"id":"martin-5","title":"A Dance with Dragons","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 275.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Perjalanan Daenerys di Essos dan Jon Snow di The Wall."},{"id":"martin-6","title":"Fire & Blood","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 340.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Sejarah lengkap House Targaryen — inspirasi serial House of the Dragon."},{"id":"martin-7","title":"A Knight of the Seven Kingdoms","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 290.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Petualangan Ser Duncan the Tall dan Egg 90 tahun sebelum A Game of Thrones."},{"id":"martin-8","title":"The World of Ice & Fire","author":"George R.R. Martin","language":"Bhs. Inggris","storeName":"Kinokuniya","price":"Rp 680.000","coverUrl":"","primaryUrl":"https://kinokuniya.co.id","note":"Ensiklopedia bergambar lengkap sejarah Westeros dan Essos."},{"id":"lewis-1","title":"The Magician's Nephew","author":"C.S. Lewis","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 175.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Urutan kronologis #1 — penciptaan dunia Narnia."},{"id":"lewis-2","title":"The Lion, the Witch and the Wardrobe","author":"C.S. Lewis","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 175.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Kisah klasik empat bersaudara Pevensie dan singa Aslan."},{"id":"lewis-3","title":"Prince Caspian","author":"C.S. Lewis","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 175.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Kembalinya anak-anak Pevensie membantu Pangeran Caspian."},{"id":"lewis-4","title":"The Voyage of the Dawn Treader","author":"C.S. Lewis","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 180.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Pelayaran menuju ujung dunia bersama kapal Dawn Treader."},{"id":"lewis-5","title":"The Chronicles of Narnia Box Set","author":"C.S. Lewis","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 890.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Paket lengkap 7 buku seri Narnia dalam satu kotak koleksi."},{"id":"rowling-1","title":"Harry Potter and the Philosopher's Stone","author":"J.K. Rowling","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 210.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Tahun pertama Harry Potter di Sekolah Sihir Hogwarts."},{"id":"rowling-2","title":"Harry Potter and the Prisoner of Azkaban","author":"J.K. Rowling","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 225.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Pelarian Sirius Black dan kemunculan para Dementor."},{"id":"rowling-3","title":"Harry Potter and the Goblet of Fire","author":"J.K. Rowling","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 265.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Turnamen Triwizard yang berbahaya di Hogwarts."},{"id":"rowling-4","title":"Harry Potter and the Half-Blood Prince","author":"J.K. Rowling","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 265.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Rahasia masa lalu Tom Riddle dan pencarian Horcrux."},{"id":"rowling-5","title":"Harry Potter Complete 7-Book Box Set","author":"J.K. Rowling","language":"Bhs. Inggris","storeName":"Periplus","price":"Rp 1.450.000","coverUrl":"","primaryUrl":"https://www.periplus.com","note":"Koleksi lengkap 7 buku Harry Potter edisi kotak kolektor."}]}</script>
   <script>
-    const DEFAULT_THEME = 'white-yellow';
-    const BOOKS_DATA = [
-  {
-    "id": "tolkien-silmarillion",
-    "author": "J.R.R. Tolkien",
-    "title": "The Silmarillion",
-    "subtitle": "Illustrated Hardcover • Bahasa Inggris",
-    "price": "Rp 420.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Mitologi penciptaan Arda, sejarah para Elf di Zaman Pertama, dan asal-usul Morgoth Bauglir sebelum era The Lord of the Rings."
-  },
-  {
-    "id": "tolkien-hurin",
-    "author": "J.R.R. Tolkien",
-    "title": "The Children of Húrin",
-    "subtitle": "Hardcover • Bahasa Inggris",
-    "price": "Rp 365.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kisah tragedi epik Túrin Turambar melawan naga Glaurung, disunting utuh oleh Christopher Tolkien dari naskah Zaman Pertama."
-  },
-  {
-    "id": "tolkien-beren",
-    "author": "J.R.R. Tolkien",
-    "title": "Beren and Lúthien",
-    "subtitle": "Hardcover • Bahasa Inggris",
-    "price": "Rp 375.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kisah cinta paling legendaris di Middle-earth antara manusia fana Beren dan peri Lúthien Tinúviel dalam merebut Silmaril."
-  },
-  {
-    "id": "tolkien-gondolin",
-    "author": "J.R.R. Tolkien",
-    "title": "The Fall of Gondolin",
-    "subtitle": "Hardcover • Bahasa Inggris",
-    "price": "Rp 375.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kisah pertama semesta Middle-earth yang ditulis Tolkien: pengepungan kota peri tersembunyi Gondolin oleh pasukan Morgoth."
-  },
-  {
-    "id": "tolkien-hobbit",
-    "author": "J.R.R. Tolkien",
-    "title": "The Hobbit",
-    "subtitle": "Illustrated Edition • Bahasa Inggris",
-    "price": "Rp 390.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Pintu masuk terbaik ke dunia Middle-earth. Petualangan Bilbo Baggins bersama Gandalf dan 13 kurcaci merebut Erebor dari naga Smaug."
-  },
-  {
-    "id": "tolkien-lotr-box",
-    "author": "J.R.R. Tolkien",
-    "title": "The Lord of the Rings Box Set",
-    "subtitle": "Paperback 3-Vol Set • Bahasa Inggris",
-    "price": "Rp 680.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Paket lengkap trilogi The Fellowship of the Ring, The Two Towers, dan The Return of the King."
-  },
-  {
-    "id": "tolkien-unfinished",
-    "author": "J.R.R. Tolkien",
-    "title": "Unfinished Tales",
-    "subtitle": "Paperback • Bahasa Inggris",
-    "price": "Rp 285.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kumpulan catatan mendalam tentang pulau Númenor, asal-usul para Penyihir (Istari), dan sejarah Galadriel."
-  },
-  {
-    "id": "grrm-agot",
-    "author": "George R.R. Martin",
-    "title": "A Game of Thrones",
-    "subtitle": "ASOIAF Book 1 • Bahasa Inggris",
-    "price": "Rp 245.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Jilid pembuka seri A Song of Ice and Fire: intrik perebutan Iron Throne dan bangkitnya ancaman di balik The Wall."
-  },
-  {
-    "id": "grrm-acok",
-    "author": "George R.R. Martin",
-    "title": "A Clash of Kings",
-    "subtitle": "ASOIAF Book 2 • Bahasa Inggris",
-    "price": "Rp 255.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Perang Lima Raja memecah Westeros saat Tyrion Lannister mempertahankan King’s Landing dalam Pertempuran Blackwater."
-  },
-  {
-    "id": "grrm-asos",
-    "author": "George R.R. Martin",
-    "title": "A Storm of Swords",
-    "subtitle": "ASOIAF Book 3 • Bahasa Inggris",
-    "price": "Rp 275.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Jilid paling intens dalam keseluruhan seri ASOIAF dengan titik balik besar di Westeros dan Beyond the Wall."
-  },
-  {
-    "id": "grrm-affc",
-    "author": "George R.R. Martin",
-    "title": "A Feast for Crows",
-    "subtitle": "ASOIAF Book 4 • Bahasa Inggris",
-    "price": "Rp 255.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Dampak kehancuran pascaperang di King’s Landing, Iron Islands, serta intrik politik keluarga Martell di Dorne."
-  },
-  {
-    "id": "grrm-adwd",
-    "author": "George R.R. Martin",
-    "title": "A Dance with Dragons",
-    "subtitle": "ASOIAF Book 5 • Bahasa Inggris",
-    "price": "Rp 285.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Perjalanan Daenerys Targaryen memimpin Meereen serta kepemimpinan Jon Snow sebagai Lord Commander Night’s Watch."
-  },
-  {
-    "id": "grrm-fire-blood",
-    "author": "George R.R. Martin",
-    "title": "Fire & Blood",
-    "subtitle": "Illustrated Hardcover • Bahasa Inggris",
-    "price": "Rp 450.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Sejarah lengkap dinasti Targaryen dari penaklukan Aegon I hingga perang saudara Dance of the Dragons."
-  },
-  {
-    "id": "grrm-knight",
-    "author": "George R.R. Martin",
-    "title": "A Knight of the Seven Kingdoms",
-    "subtitle": "Hardcover • Bahasa Inggris",
-    "price": "Rp 340.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kumpulan tiga novela petualangan Ser Duncan the Tall dan Egg, berlatar 90 tahun sebelum era A Game of Thrones."
-  },
-  {
-    "id": "grrm-bundle",
-    "author": "George R.R. Martin",
-    "title": "Bundle Buku ASOIAF (1–5)",
-    "subtitle": "5-Book Box Set • Bahasa Inggris",
-    "price": "Rp 1.150.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Paket koleksi lengkap 5 buku utama A Song of Ice and Fire dalam satu boks edisi standar."
-  },
-  {
-    "id": "lewis-narnia-set",
-    "author": "C.S. Lewis",
-    "title": "The Chronicles of Narnia Box Set",
-    "subtitle": "7-Book Set • Bahasa Inggris",
-    "price": "Rp 650.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Koleksi lengkap 7 buku dunia Narnia karya sahabat dekat J.R.R. Tolkien dalam satu kotak edisi lengkap."
-  },
-  {
-    "id": "lewis-wardrobe",
-    "author": "C.S. Lewis",
-    "title": "The Lion, the Witch and the Wardrobe",
-    "subtitle": "Paperback • Bahasa Inggris",
-    "price": "Rp 165.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Kisah klasik empat bersaudara Pevensie memasuki lemari ajaib menuju Narnia yang dibekukan Penyihir Putih."
-  },
-  {
-    "id": "lewis-magician",
-    "author": "C.S. Lewis",
-    "title": "The Magician's Nephew",
-    "subtitle": "Paperback • Bahasa Inggris",
-    "price": "Rp 165.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Prekuel penciptaan dunia Narnia melalui nyanyian Aslan dan asal-usul lemari pakaian ajaib."
-  },
-  {
-    "id": "lewis-silent-planet",
-    "author": "C.S. Lewis",
-    "title": "Out of the Silent Planet",
-    "subtitle": "Space Trilogy #1 • Bahasa Inggris",
-    "price": "Rp 210.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Pembuka Space Trilogy yang terinspirasi dari diskusi mitologi dan kosmologi antara C.S. Lewis dan J.R.R. Tolkien."
-  },
-  {
-    "id": "rowling-hp1",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Philosopher's Stone",
-    "subtitle": "Book 1 • Bahasa Inggris",
-    "price": "Rp 215.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Tahun pertama Harry Potter di Hogwarts dan misteri Batu Bertuah."
-  },
-  {
-    "id": "rowling-hp2",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Chamber of Secrets",
-    "subtitle": "Book 2 • Bahasa Inggris",
-    "price": "Rp 215.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Teror Kamar Rahasia kembali menghantui Hogwarts di tahun kedua Harry."
-  },
-  {
-    "id": "rowling-hp3",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Prisoner of Azkaban",
-    "subtitle": "Book 3 • Bahasa Inggris",
-    "price": "Rp 225.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Pelarian Sirius Black dari Azkaban dan rahasia masa lalu orang tua Harry."
-  },
-  {
-    "id": "rowling-hp4",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Goblet of Fire",
-    "subtitle": "Book 4 • Bahasa Inggris",
-    "price": "Rp 265.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Turnamen Triwizard antar-sekolah sihir dan kebangkitan kembali Lord Voldemort."
-  },
-  {
-    "id": "rowling-hp5",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Order of the Phoenix",
-    "subtitle": "Book 5 • Bahasa Inggris",
-    "price": "Rp 285.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Pembentukan Laskar Dumbledore di tengah penyangkalan Kementerian Sihir."
-  },
-  {
-    "id": "rowling-hp6",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Half-Blood Prince",
-    "subtitle": "Book 6 • Bahasa Inggris",
-    "price": "Rp 265.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Penelusuran ingatan masa lalu Tom Riddle bersama Dumbledore untuk memecahkan rahasia Horcrux."
-  },
-  {
-    "id": "rowling-hp7",
-    "author": "J.K. Rowling",
-    "title": "Harry Potter and the Deathly Hallows",
-    "subtitle": "Book 7 • Bahasa Inggris",
-    "price": "Rp 275.000",
-    "shopeeUrl": "",
-    "tokopediaUrl": "",
-    "coverUrl": "",
-    "note": "Perburuan Horcrux terakhir dan pertempuran penentu di Kastil Hogwarts."
-  }
-]; /* END_BOOKS_DATA */
-
-    const AUTHORS_ORDER = [
-      { id: 'J.R.R. Tolkien', code: '01', label: 'J.R.R. Tolkien', tagline: 'Middle-earth & Legendarium' },
-      { id: 'George R.R. Martin', code: '02', label: 'George R.R. Martin', tagline: 'Westeros & A Song of Ice and Fire' },
-      { id: 'C.S. Lewis', code: '03', label: 'C.S. Lewis', tagline: 'Narnia & Space Trilogy' },
-      { id: 'J.K. Rowling', code: '04', label: 'J.K. Rowling', tagline: 'Wizarding World' }
-    ];
-
-    let currentTheme = DEFAULT_THEME;
-    let selectedAuthor = 'ALL';
-    let searchQuery = '';
-
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function switchVisitorTheme(themeKey) {
-      currentTheme = themeKey;
-      document.body.setAttribute('data-theme', themeKey);
-      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
-        const active = btn.getAttribute('data-theme-btn') === themeKey;
-        btn.style.backgroundColor = active ? 'var(--accent-bg)' : 'var(--bg-surface)';
-        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-main)';
-      });
-    }
-
-    function buildCoverSVG(book) {
-      const palettes = {
-        'J.R.R. Tolkien': { bg: '#161614', fg: '#F7F6F1', accent: '#FFD23F', motif: 'ring' },
-        'George R.R. Martin': { bg: '#121212', fg: '#FFFFFF', accent: '#E63946', motif: 'crown' },
-        'C.S. Lewis': { bg: '#1B1F24', fg: '#F7F6F1', accent: '#FFD23F', motif: 'wardrobe' },
-        'J.K. Rowling': { bg: '#141418', fg: '#F7F6F1', accent: '#FFD23F', motif: 'hallows' }
-      };
-      const p = palettes[book.author] || palettes['J.R.R. Tolkien'];
-      const safeTitle = escapeHTML(book.title).toUpperCase();
-      const safeAuthor = escapeHTML(book.author).toUpperCase();
-
-      const words = safeTitle.split(' ');
-      const lines = [];
-      let line = '';
-      words.forEach((w) => {
-        if ((line + ' ' + w).trim().length <= 15) {
-          line = (line + ' ' + w).trim();
-        } else {
-          if (line) lines.push(line);
-          line = w;
-        }
-      });
-      if (line) lines.push(line);
-      const displayLines = lines.slice(0, 4);
-
-      let motif = '';
-      if (p.motif === 'ring') {
-        motif = '<circle cx="150" cy="255" r="46" fill="none" stroke="' + p.accent + '" stroke-width="5"/><circle cx="150" cy="255" r="34" fill="none" stroke="' + p.fg + '" stroke-width="1.5" stroke-dasharray="4 4"/><polygon points="150,196 155,210 145,210" fill="' + p.accent + '"/>';
-      } else if (p.motif === 'crown') {
-        motif = '<polygon points="104,280 112,232 132,254 150,222 168,254 188,232 196,280" fill="none" stroke="' + p.accent + '" stroke-width="4"/><line x1="104" y1="292" x2="196" y2="292" stroke="' + p.fg + '" stroke-width="3"/>';
-      } else if (p.motif === 'wardrobe') {
-        motif = '<rect x="114" y="212" width="72" height="86" fill="none" stroke="' + p.accent + '" stroke-width="4"/><line x1="150" y1="212" x2="150" y2="298" stroke="' + p.fg + '" stroke-width="2.5"/><circle cx="141" cy="255" r="3" fill="' + p.accent + '"/><circle cx="159" cy="255" r="3" fill="' + p.accent + '"/>';
-      } else {
-        motif = '<polygon points="150,208 196,290 104,290" fill="none" stroke="' + p.accent + '" stroke-width="4"/><circle cx="150" cy="262" r="26" fill="none" stroke="' + p.fg + '" stroke-width="2.5"/><line x1="150" y1="208" x2="150" y2="290" stroke="' + p.accent + '" stroke-width="3"/>';
-      }
-
-      const titleSVG = displayLines
-        .map((l, i) => '<text x="150" y="' + (78 + i * 24) + '" text-anchor="middle" fill="' + p.fg + '" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" letter-spacing="1">' + l + '</text>')
-        .join('');
-
-      return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
-        '<rect width="300" height="400" fill="' + p.bg + '"/>' +
-        '<rect x="14" y="14" width="272" height="372" fill="none" stroke="' + p.fg + '" stroke-width="2" stroke-opacity="0.35"/>' +
-        '<rect x="22" y="22" width="256" height="356" fill="none" stroke="' + p.accent + '" stroke-width="1.5" stroke-opacity="0.7"/>' +
-        '<line x1="22" y1="22" x2="22" y2="378" stroke="#000000" stroke-width="10" stroke-opacity="0.45"/>' +
-        titleSVG +
-        '<line x1="70" y1="' + (82 + displayLines.length * 24) + '" x2="230" y2="' + (82 + displayLines.length * 24) + '" stroke="' + p.accent + '" stroke-width="2"/>' +
-        motif +
-        '<text x="150" y="346" text-anchor="middle" fill="' + p.accent + '" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" letter-spacing="1.5">' + safeAuthor + '</text>' +
-      '</svg>';
-    }
-
-    function renderCover(book) {
-      const svg = buildCoverSVG(book);
-      if (book.coverUrl && book.coverUrl.trim() !== '') {
-        return '<img src="' + escapeHTML(book.coverUrl) + '" alt="' + escapeHTML(book.title) + '" class="w-full h-full object-cover block" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" /><div style="display:none;" class="w-full h-full">' + svg + '</div>';
-      }
-      return svg;
-    }
-
-    function renderAuthorPills() {
-      const bar = document.getElementById('authorFilterBar');
-      const pills = [{ id: 'ALL', label: 'Semua Penulis' }, ...AUTHORS_ORDER.map((a) => ({ id: a.id, label: a.label }))];
-      bar.innerHTML = pills
-        .map((p) => {
-          const active = selectedAuthor === p.id;
-          return '<button type="button" onclick="selectAuthor(\'' + escapeHTML(p.id) + '\')" style="background-color: ' + (active ? 'var(--accent-bg)' : 'var(--bg-surface)') + '; color: ' + (active ? 'var(--accent-text)' : 'var(--text-main)') + ';" class="neo-btn px-3 py-1.5 text-xs sm:text-sm whitespace-nowrap">' + escapeHTML(p.label) + '</button>';
-        })
-        .join('');
-    }
-
-    function selectAuthor(authorId) {
-      selectedAuthor = authorId;
-      renderAuthorPills();
-      renderCatalog();
-    }
-
-    function handleSearch(val) {
-      searchQuery = val;
-      renderCatalog();
-    }
-
-    function scrollShelf(trackId, dir) {
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      track.scrollBy({ left: dir * Math.max(240, track.clientWidth * 0.85), behavior: 'smooth' });
-    }
-
-    function syncProgress(trackId, progId) {
-      const track = document.getElementById(trackId);
-      const bar = document.getElementById(progId);
-      if (!track || !bar) return;
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll <= 0) {
-        bar.style.width = '100%';
-        bar.style.transform = 'translateX(0%)';
-        return;
-      }
-      const vis = Math.max(0.2, track.clientWidth / track.scrollWidth);
-      const scr = track.scrollLeft / maxScroll;
-      const w = vis * 100;
-      bar.style.width = w + '%';
-      bar.style.transform = 'translateX(' + (scr * ((100 - w) / w) * 100) + '%)';
-    }
-
-    function renderCatalog() {
-      const q = searchQuery.toLowerCase().trim();
-      const filtered = BOOKS_DATA.filter((b) => {
-        const matchA = selectedAuthor === 'ALL' || b.author === selectedAuthor;
-        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.subtitle.toLowerCase().includes(q);
-        return matchA && matchQ;
-      });
-
-      const activeAuthors = AUTHORS_ORDER.filter((a) => filtered.some((b) => b.author === a.id));
-      document.getElementById('catalogCounterBadge').textContent = filtered.length + ' BUKU • ' + activeAuthors.length + ' RAK HORIZONTAL';
-
-      const container = document.getElementById('shelvesContainer');
-      if (!activeAuthors.length) {
-        container.innerHTML = '<div class="neo-box p-8 text-center"><p class="font-display font-bold text-base mb-1">Buku tidak ditemukan</p><p style="color: var(--text-muted);" class="text-xs">Coba kata kunci lain atau pilih "Semua Penulis".</p></div>';
-        return;
-      }
-
-      container.innerHTML = activeAuthors
-        .map((a, idx) => {
-          const books = filtered.filter((b) => b.author === a.id);
-          const trackId = 'shelf-track-' + idx;
-          const progId = 'shelf-prog-' + idx;
-          const cards = books
-            .map(
-              (b) => '<article onclick="openBookModal(\'' + escapeHTML(b.id) + '\')" class="book-card cursor-pointer">' +
-                '<div class="cover-wrapper">' + renderCover(b) + '</div>' +
-                '<div class="p-3 sm:p-3.5 flex-1 flex flex-col text-left">' +
-                  '<h3 class="font-display font-bold text-sm sm:text-base leading-snug line-clamp-2 mb-1">' + escapeHTML(b.title) + '</h3>' +
-                  '<p style="color: var(--text-muted);" class="text-[11px] sm:text-xs mb-2.5 line-clamp-2">' + escapeHTML(b.subtitle) + '</p>' +
-                  '<div class="mb-3"><span style="border-color: var(--border-color); background-color: var(--bg-subtle);" class="inline-block border px-2 py-0.5 font-mono text-[11px] sm:text-xs font-bold">' + escapeHTML(b.price) + '</span></div>' +
-                  '<button type="button" onclick="event.stopPropagation(); openBookModal(\'' + escapeHTML(b.id) + '\')" class="neo-btn neo-btn-primary w-full py-2 px-2.5 text-xs sm:text-sm mt-auto text-center">Cek Buku &amp; Harga</button>' +
-                '</div>' +
-              '</article>'
-            )
-            .join('');
-
-          return '<section class="mb-9">' +
-            '<div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b-2" style="border-color: var(--border-color);">' +
-              '<div>' +
-                '<div class="flex items-center gap-2">' +
-                  '<h2 class="font-display font-bold text-base sm:text-xl tracking-tight">' + a.code + ' / ' + escapeHTML(a.label) + '</h2>' +
-                  '<span style="background-color: var(--accent-bg); color: var(--accent-text); border-color: var(--border-color);" class="px-2 py-0.5 border font-mono text-[11px] font-bold">' + books.length + ' Buku</span>' +
-                '</div>' +
-                '<p style="color: var(--text-muted);" class="text-xs mt-0.5">' + escapeHTML(a.tagline) + '</p>' +
-              '</div>' +
-              '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<button type="button" onclick="scrollShelf(\'' + trackId + '\', -1)" style="background-color: var(--bg-surface); color: var(--text-main);" class="neo-btn w-8 h-8 flex items-center justify-center text-sm" aria-label="Geser kiri">←</button>' +
-                '<button type="button" onclick="scrollShelf(\'' + trackId + '\', 1)" style="background-color: var(--bg-surface); color: var(--text-main);" class="neo-btn w-8 h-8 flex items-center justify-center text-sm" aria-label="Geser kanan">→</button>' +
-              '</div>' +
-            '</div>' +
-            '<div id="' + trackId + '" onscroll="syncProgress(\'' + trackId + '\', \'' + progId + '\')" class="shelf-track">' + cards + '</div>' +
-            '<div class="slide-progress-bg mt-2"><div id="' + progId + '" class="slide-progress-fill" style="width: 40%;"></div></div>' +
-          '</section>';
-        })
-        .join('');
-
-      activeAuthors.forEach((_, idx) => syncProgress('shelf-track-' + idx, 'shelf-prog-' + idx));
-    }
-
-    function openBookModal(bookId) {
-      const b = BOOKS_DATA.find((item) => item.id === bookId);
-      if (!b) return;
-      const hasS = b.shopeeUrl && b.shopeeUrl.trim() !== '';
-      const hasT = b.tokopediaUrl && b.tokopediaUrl.trim() !== '';
-
-      let links = '';
-      if (hasS || hasT) {
-        links = '<div class="space-y-2 mt-4">' +
-          (hasS ? '<a href="' + escapeHTML(b.shopeeUrl) + '" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-accent w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between"><span>🛒 Cek Harga &amp; Beli (Link Utama / Shopee)</span><span>↗</span></a>' : '') +
-          (hasT ? '<a href="' + escapeHTML(b.tokopediaUrl) + '" target="_blank" rel="noopener noreferrer" style="background-color: var(--bg-surface); color: var(--text-main);" class="neo-btn w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between"><span>🛍 Cek Alternatif (Tokopedia)</span><span>↗</span></a>' : '') +
-        '</div>';
-      } else {
-        links = '<div class="mt-4 p-3 border-2 border-dashed text-xs" style="border-color: var(--border-color); color: var(--text-muted);">Link pembelian untuk edisi ini sedang diperbarui.</div>';
-      }
-
-      document.getElementById('bookDetailModalContent').innerHTML =
-        '<div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-color);">' +
-          '<span class="font-mono text-xs font-bold uppercase">' + escapeHTML(b.author) + '</span>' +
-          '<button type="button" onclick="closeBookModal()" style="background-color: var(--bg-surface); color: var(--text-main);" class="neo-btn px-2.5 py-1 text-xs">✕ Tutup</button>' +
-        '</div>' +
-        '<div class="flex gap-4 items-start">' +
-          '<div class="w-28 sm:w-32 aspect-[3/4] border-2 shrink-0 overflow-hidden" style="border-color: var(--border-color);">' + renderCover(b) + '</div>' +
-          '<div class="flex-1 min-w-0">' +
-            '<h3 class="font-display font-bold text-lg sm:text-xl leading-snug mb-1">' + escapeHTML(b.title) + '</h3>' +
-            '<p style="color: var(--text-muted);" class="text-xs mb-2.5">' + escapeHTML(b.subtitle) + '</p>' +
-            '<span style="background-color: var(--accent-bg); color: var(--accent-text); border-color: var(--border-color);" class="inline-block border-2 px-2.5 py-1 font-mono text-sm font-bold">' + escapeHTML(b.price) + '</span>' +
-          '</div>' +
-        '</div>' +
-        (b.note ? '<div class="mt-4 p-3 border-2 text-xs leading-relaxed" style="border-color: var(--border-color); background-color: var(--bg-subtle);"><strong class="font-mono uppercase block mb-1">Catatan Kurasi:</strong>' + escapeHTML(b.note) + '</div>' : '') +
-        links;
-
-      document.getElementById('bookDetailModal').classList.remove('hidden');
-    }
-
-    function closeBookModal() {
-      document.getElementById('bookDetailModal').classList.add('hidden');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      switchVisitorTheme(DEFAULT_THEME);
-      renderAuthorPills();
-      renderCatalog();
-    });
+    var APP_DATA = JSON.parse(document.getElementById("poptusias-data").textContent);
+    var SAVED_KEY = "poptusias_public_saved_v1";
+    var savedIds = []; try { savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch(e) { savedIds = []; }
+    var selectedAuthor = "ALL"; var searchQuery = ""; var slideIdx = 0; var slideTimer = null; var touchStartX = 0;
+    function escapeHTML(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+    function formatBookSubtext(b) { var l = (b.language || "").trim(); var st = (b.storeName || "").trim(); return (l && st) ? (l + " • " + st) : (l || st || "Edisi Pilihan"); }
+    function hexToRgbTuple(hex) { var c = String(hex || "#FFD23F").replace("#", ""); if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2]; var n = parseInt(c, 16); return isNaN(n) ? "255, 210, 63" : (((n>>16)&255) + ", " + ((n>>8)&255) + ", " + (n&255)); }
+    function buildEditorialCoverSVG(book) { var a = (book.author || "").toLowerCase(); var bg = "#18181B"; var ac = "#FFD23F"; var orn = "<circle cx=\"100\" cy=\"175\" r=\"24\" fill=\"none\" stroke=\"" + ac + "\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"175\" r=\"15\" fill=\"none\" stroke=\"#F4F4F5\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>"; if (a.indexOf("martin") !== -1) { bg = "#1C1917"; ac = "#F97316"; orn = "<polygon points=\"100,145 124,192 76,192\" fill=\"none\" stroke=\"" + ac + "\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"176\" r=\"7\" fill=\"" + ac + "\"/>"; } else if (a.indexOf("lewis") !== -1) { bg = "#0F172A"; ac = "#38BDF8"; orn = "<rect x=\"80\" y=\"152\" width=\"40\" height=\"46\" fill=\"none\" stroke=\"" + ac + "\" stroke-width=\"3\"/><line x1=\"100\" y1=\"152\" x2=\"100\" y2=\"198\" stroke=\"" + ac + "\" stroke-width=\"2\"/>"; } else if (a.indexOf("rowling") !== -1) { bg = "#1E1B4B"; ac = "#FACC15"; orn = "<polygon points=\"100,144 108,167 132,167 112,181 120,204 100,190 80,204 88,181 68,167 92,167\" fill=\"none\" stroke=\"" + ac + "\" stroke-width=\"2.5\"/>"; } var words = (book.title || "Buku").split(/\s+/); var lines = []; var cur = ""; for (var i = 0; i < words.length; i++) { var t = cur ? cur + " " + words[i] : words[i]; if (t.length > 16 && cur) { lines.push(cur); cur = words[i]; } else { cur = t; } } if (cur) lines.push(cur); lines = lines.slice(0, 4); var tSvg = lines.map(function(ln, idx) { return "<text x=\"100\" y=\"" + (54 + idx * 18) + "\" text-anchor=\"middle\" fill=\"#FAFAFA\" font-family=\"Space Grotesk, sans-serif\" font-weight=\"700\" font-size=\"13.5\">" + escapeHTML(ln.toUpperCase()) + "</text>"; }).join(""); return "<svg viewBox=\"0 0 200 300\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid slice\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"300\" fill=\"" + bg + "\"/><rect x=\"12\" y=\"12\" width=\"176\" height=\"276\" fill=\"none\" stroke=\"" + ac + "\" stroke-width=\"1.5\" opacity=\"0.85\"/>" + tSvg + "<line x1=\"52\" y1=\"" + (52 + lines.length * 18) + "\" x2=\"148\" y2=\"" + (52 + lines.length * 18) + "\" stroke=\"" + ac + "\" stroke-width=\"2\"/>" + orn + "<text x=\"100\" y=\"264\" text-anchor=\"middle\" fill=\"" + ac + "\" font-family=\"Space Mono, monospace\" font-weight=\"700\" font-size=\"9.5\">" + escapeHTML((book.author || "").toUpperCase().slice(0, 22)) + "</text></svg>"; }
+    function renderBookVisualMarkup(b) { var svg = buildEditorialCoverSVG(b); if (b.coverUrl && b.coverUrl.trim() !== "") { return "<img src=\"" + escapeHTML(b.coverUrl.trim()) + "\" alt=\"" + escapeHTML(b.title) + "\" class=\"book-real-cover-img\" onerror=\"this.style.display='none'; this.nextElementSibling.style.display='flex';\" /><div style=\"display:none;\" class=\"book-3d-mockup\"><div class=\"book-3d-board\"><div class=\"book-3d-crease\"></div>" + svg + "</div><div class=\"book-3d-page-edge\"></div></div>"; } return "<div class=\"book-3d-mockup\"><div class=\"book-3d-board\"><div class=\"book-3d-crease\"></div>" + svg + "</div><div class=\"book-3d-page-edge\"></div></div>"; }
+    function renderAuthorTabs() { var el = document.getElementById("authorTabs"); var allSt = selectedAuthor === "ALL" ? "background-color: #FFD23F; color: #111111;" : "background-color: #FFFFFF; color: #111111;"; el.innerHTML = "<button type=\"button\" onclick=\"selectedAuthor='ALL'; renderAuthorTabs(); renderShelves();\" style=\"" + allSt + " border-color: #111111;\" class=\"neo-btn px-3 py-1.5 text-xs shrink-0\">Semua Penulis</button>" + APP_DATA.shelves.map(function(s) { var st = selectedAuthor === s.author ? "background-color: #FFD23F; color: #111111;" : "background-color: #FFFFFF; color: #111111;"; return "<button type=\"button\" onclick=\"selectedAuthor='" + escapeHTML(s.author) + "'; renderAuthorTabs(); renderShelves();\" style=\"" + st + " border-color: #111111;\" class=\"neo-btn px-3 py-1.5 text-xs shrink-0\">" + escapeHTML(s.author) + "</button>"; }).join(""); }
+    function buildSlideHTML(s) { var bgHex = s.bgColor || "#FFD23F"; var rgb = hexToRgbTuple(bgHex); var isDark = bgHex.toUpperCase() === "#111111" || bgHex.toUpperCase() === "#FF5722"; var textColor = isDark ? "#FFFFFF" : "#111111"; var ctaBg = bgHex.toUpperCase() === "#111111" ? "#FFD23F" : "#111111"; var ctaFg = bgHex.toUpperCase() === "#111111" ? "#111111" : "#FFD23F"; var imgSrc = (s.imageUrl || "").trim(); var hasImg = imgSrc !== ""; var isBlur = s.overlayStyle === "blur"; var overlayLayer = ""; if (hasImg) { if (isBlur) { overlayLayer = "<img src=\"" + escapeHTML(imgSrc) + "\" alt=\"\" class=\"slide-overlay-full-img\" /><div class=\"slide-gradient-mask\" style=\"background: linear-gradient(95deg, rgba(" + rgb + ", 0.94) 0%, rgba(" + rgb + ", 0.78) 55%, rgba(" + rgb + ", 0.48) 100%);\"></div>"; } else { overlayLayer = "<img src=\"" + escapeHTML(imgSrc) + "\" alt=\"\" class=\"slide-overlay-right-img\" /><div class=\"slide-gradient-mask\" style=\"background: linear-gradient(90deg, rgba(" + rgb + ", 1) 42%, rgba(" + rgb + ", 0.86) 62%, rgba(" + rgb + ", 0.22) 86%, rgba(" + rgb + ", 0.05) 100%);\"></div>"; } } var targetUrl = s.url || "#shelvesContainer"; var isExt = targetUrl.indexOf("http") === 0; var clickAttr = isExt ? ("href=\"" + escapeHTML(targetUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\"") : ("href=\"" + escapeHTML(targetUrl) + "\" onclick=\"handleSlideAnchor(event, '" + escapeHTML(targetUrl) + "')\""); return "<div class=\"carousel-slide\" style=\"background-color:" + escapeHTML(bgHex) + "; color:" + textColor + ";\"><div class=\"slide-dot-pattern\"></div>" + overlayLayer + "<div class=\"slide-content-layer\"><div class=\"" + (hasImg && !isBlur ? "max-w-[78%] sm:max-w-[66%]" : "max-w-2xl") + "\"><span class=\"inline-block px-2 py-0.5 border-2 border-[#111111] bg-white text-[#111111] font-monoSpec text-[10px] font-bold uppercase mb-1.5\">" + escapeHTML(s.badge) + "</span><h2 class=\"font-grotesk font-bold text-base sm:text-xl leading-snug mb-1 line-clamp-2\">" + escapeHTML(s.title) + "</h2><p class=\"text-xs opacity-95 mb-3 line-clamp-2 leading-relaxed\">" + escapeHTML(s.desc) + "</p><a " + clickAttr + " style=\"background-color:" + ctaBg + "; color:" + ctaFg + "; border-color: #111111;\" class=\"neo-btn px-3 py-1.5 text-xs inline-flex items-center gap-1 no-underline\"><span>" + escapeHTML(s.btnText) + "</span></a></div></div></div>"; }
+    function handleSlideAnchor(ev, href) { if (!href || href.charAt(0) !== "#") return; ev.preventDefault(); var sh = APP_DATA.shelves.find(function(x) { return "#" + x.id === href; }); if (sh) { selectedAuthor = sh.author; renderAuthorTabs(); renderShelves(); } var el = document.querySelector(href) || document.getElementById("shelvesContainer"); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+    function renderCarousel() { var sec = document.getElementById("carouselSection"); if (!APP_DATA.slides || !APP_DATA.slides.length) { sec.classList.add("hidden"); return; } if (slideIdx >= APP_DATA.slides.length) slideIdx = 0; var tr = document.getElementById("carouselTrack"); tr.innerHTML = APP_DATA.slides.map(buildSlideHTML).join(""); document.getElementById("carouselDots").innerHTML = APP_DATA.slides.map(function(_, i) { var act = i === slideIdx; return "<button type=\"button\" onclick=\"slideIdx=" + i + "; renderCarousel();\" style=\"background-color:" + (act ? "var(--accent-bg)" : "var(--bg-surface)") + "; border-color: var(--border-main);\" class=\"h-2.5 " + (act ? "w-7" : "w-2.5") + " border transition-all cursor-pointer\"></button>"; }).join(""); tr.style.transform = "translateX(-" + (slideIdx * 100) + "%)"; }
+    function stepSlide(d) { if (!APP_DATA.slides.length) return; slideIdx = (slideIdx + d + APP_DATA.slides.length) % APP_DATA.slides.length; renderCarousel(); }
+    function pauseSlide() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
+    function startSlide() { pauseSlide(); if (APP_DATA.slides.length > 1) slideTimer = setInterval(function() { stepSlide(1); }, 4500); }
+    function renderShelves() { var q = searchQuery.toLowerCase().trim(); var vis = APP_DATA.shelves.filter(function(s) { if (selectedAuthor !== "ALL" && s.author !== selectedAuthor) return false; if (!q) return true; var sm = s.author.toLowerCase().indexOf(q) !== -1 || s.tagline.toLowerCase().indexOf(q) !== -1; var bm = APP_DATA.books.some(function(b) { return b.author === s.author && (b.title.toLowerCase().indexOf(q) !== -1 || formatBookSubtext(b).toLowerCase().indexOf(q) !== -1); }); return sm || bm; }); var box = document.getElementById("shelvesContainer"); if (!vis.length) { box.innerHTML = "<div class=\"neo-box p-8 text-center\"><p class=\"font-grotesk font-bold text-base mb-1\">Buku tidak ditemukan</p><p style=\"color: var(--ink-muted);\" class=\"text-xs\">Coba kata kunci lain atau pilih Semua Penulis.</p></div>"; return; } box.innerHTML = vis.map(function(sh, idx) { var allIdx = APP_DATA.shelves.findIndex(function(x) { return x.id === sh.id; }); var code = String(allIdx + 1).padStart(2, "0"); var books = APP_DATA.books.filter(function(b) { if (b.author !== sh.author) return false; if (!q || sh.author.toLowerCase().indexOf(q) !== -1) return true; return b.title.toLowerCase().indexOf(q) !== -1 || formatBookSubtext(b).toLowerCase().indexOf(q) !== -1; }); var tid = "pub-track-" + idx; var pid = "pub-prog-" + idx; var body = books.length ? ("<div id=\"" + tid + "\" onscroll=\"syncProg('" + tid + "', '" + pid + "')\" class=\"shelf-track\">" + books.map(function(b) { var isSaved = savedIds.indexOf(b.id) !== -1; return "<article onclick=\"openBookModal('" + escapeHTML(b.id) + "')\" class=\"book-card\"><div class=\"book-cover-stage\"><button type=\"button\" onclick=\"toggleSaved('" + escapeHTML(b.id) + "', event)\" style=\"top: 7px; right: 7px; background-color: " + (isSaved ? "var(--accent-bg)" : "var(--bg-surface)") + "; color: " + (isSaved ? "var(--accent-fg)" : "var(--ink-main)") + "; border-color: var(--border-main);\" class=\"absolute z-10 w-6 h-6 border font-monoSpec text-xs font-bold flex items-center justify-center cursor-pointer\">" + (isSaved ? "★" : "☆") + "</button>" + renderBookVisualMarkup(b) + "</div><div class=\"book-card-body\"><h3 class=\"book-card-title\">" + escapeHTML(b.title) + "</h3><p class=\"book-card-subtitle\">" + escapeHTML(formatBookSubtext(b)) + "</p><button type=\"button\" onclick=\"event.stopPropagation(); openBookModal('" + escapeHTML(b.id) + "')\" class=\"neo-btn neo-btn-primary book-card-cta\">Beli Sekarang</button></div></article>"; }).join("") + "</div><div class=\"slide-progress-bg mt-2\"><div id=\"" + pid + "\" class=\"slide-progress-fill\" style=\"width: 40%;\"></div></div>") : "<div style=\"background-color: var(--bg-surface); border-color: var(--border-main); color: var(--ink-muted);\" class=\"border-2 border-dashed p-5 text-xs\">Koleksi buku untuk <strong>" + escapeHTML(sh.author) + "</strong> akan segera hadir.</div>"; return "<section id=\"" + escapeHTML(sh.id) + "\" class=\"mb-9\"><div class=\"flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b-2\" style=\"border-color: var(--border-main);\"><div><div class=\"flex items-center gap-2\"><h2 class=\"font-grotesk font-bold text-base sm:text-xl tracking-tight\">" + code + " / " + escapeHTML(sh.author) + "</h2><span style=\"background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);\" class=\"px-2 py-0.5 border font-monoSpec text-[11px] font-bold\">" + books.length + " Buku</span></div><p style=\"color: var(--ink-muted);\" class=\"text-xs mt-0.5\">" + escapeHTML(sh.tagline) + "</p></div><div class=\"flex items-center gap-1.5 shrink-0\"><button type=\"button\" onclick=\"scrollTrack('" + tid + "', -1)\" style=\"background-color: var(--bg-surface); color: var(--ink-main);\" class=\"neo-btn w-8 h-8 flex items-center justify-center text-sm\">←</button><button type=\"button\" onclick=\"scrollTrack('" + tid + "', 1)\" style=\"background-color: var(--bg-surface); color: var(--ink-main);\" class=\"neo-btn w-8 h-8 flex items-center justify-center text-sm\">→</button></div></div>" + body + "</section>"; }).join(""); vis.forEach(function(_, i) { syncProg("pub-track-" + i, "pub-prog-" + i); }); }
+    function scrollTrack(tid, d) { var el = document.getElementById(tid); if (el) el.scrollBy({ left: d * el.clientWidth * 0.85, behavior: "smooth" }); }
+    function syncProg(tid, pid) { var el = document.getElementById(tid); var bar = document.getElementById(pid); if (!el || !bar) return; var m = el.scrollWidth - el.clientWidth; bar.style.width = m <= 0 ? "100%" : Math.min(100, Math.max(28, 28 + (el.scrollLeft / m) * 72)) + "%"; }
+    function toggleSaved(id, ev) { if (ev) ev.stopPropagation(); var idx = savedIds.indexOf(id); if (idx === -1) savedIds.push(id); else savedIds.splice(idx, 1); try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch(e) {} document.getElementById("savedCount").textContent = savedIds.length; renderShelves(); }
+    function openBookModal(id) { var b = APP_DATA.books.find(function(x) { return x.id === id; }); if (!b) return; var hasP = b.primaryUrl && b.primaryUrl.trim() !== ""; var hasPrice = b.price && b.price.trim() !== ""; var isSaved = savedIds.indexOf(b.id) !== -1; var stBtn = b.storeName && b.storeName.trim() !== "" ? ("Beli di " + escapeHTML(b.storeName.trim())) : "Buka Link Checkout"; var links = hasP ? ("<div class=\"mt-4\"><a href=\"" + escapeHTML(b.primaryUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"neo-btn neo-btn-accent w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between no-underline\"><span>🛒 " + stBtn + "</span><span>↗</span></a></div>") : "<div class=\"mt-4 p-3 border-2 border-dashed text-xs\" style=\"border-color: var(--border-main); color: var(--ink-muted);\">Link pembelian untuk buku ini sedang diperbarui.</div>"; document.getElementById("bookDetailModalContent").innerHTML = "<div class=\"flex items-center justify-between pb-3 mb-4 border-b-2\" style=\"border-color: var(--border-main);\"><span class=\"font-monoSpec text-xs font-bold uppercase\">" + escapeHTML(b.author) + "</span><div class=\"flex items-center gap-1.5\"><button type=\"button\" onclick=\"toggleSaved('" + escapeHTML(b.id) + "'); openBookModal('" + escapeHTML(b.id) + "');\" style=\"background-color: " + (isSaved ? "var(--accent-bg)" : "var(--bg-surface)") + "; color: " + (isSaved ? "var(--accent-fg)" : "var(--ink-main)") + ";\" class=\"neo-btn px-2.5 py-1 text-xs font-monoSpec\">" + (isSaved ? "★ Tersimpan" : "☆ Simpan") + "</button><button type=\"button\" onclick=\"closeBookModal()\" style=\"background-color: var(--bg-surface); color: var(--ink-main);\" class=\"neo-btn px-2.5 py-1 text-xs\">✕ Tutup</button></div></div><div class=\"flex gap-4 items-start\"><div class=\"w-24 sm:w-28 aspect-[2/3] shrink-0 overflow-hidden flex items-center justify-center p-1.5 border-2\" style=\"border-color: var(--border-main); background-color: var(--bg-studio);\">" + renderBookVisualMarkup(b) + "</div><div class=\"flex-1 min-w-0\"><h3 class=\"font-grotesk font-bold text-lg sm:text-xl leading-snug mb-1\">" + escapeHTML(b.title) + "</h3><p style=\"color: var(--ink-muted);\" class=\"text-xs mb-2.5\">" + escapeHTML(formatBookSubtext(b)) + "</p>" + (hasPrice ? "<span style=\"background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);\" class=\"inline-block border-2 px-2.5 py-1 font-monoSpec text-xs sm:text-sm font-bold\">Estimasi: " + escapeHTML(b.price) + "</span>" : "") + "</div></div>" + (b.note ? "<div class=\"mt-4 p-3 border-2 text-xs leading-relaxed\" style=\"border-color: var(--border-main); background-color: var(--bg-subtle);\"><strong class=\"font-monoSpec uppercase block mb-1\">Catatan Edisi &amp; Sinopsis Singkat:</strong>" + escapeHTML(b.note) + "</div>" : "") + links; document.getElementById("bookDetailModal").classList.remove("hidden"); }
+    function closeBookModal() { document.getElementById("bookDetailModal").classList.add("hidden"); }
+    function openSavedModal() { var sb = APP_DATA.books.filter(function(b) { return savedIds.indexOf(b.id) !== -1; }); var box = document.getElementById("savedListModalContent"); box.innerHTML = sb.length ? sb.map(function(b) { return "<div class=\"neo-box-sm p-3 flex items-center justify-between gap-3\" style=\"background-color: var(--bg-page);\"><div class=\"min-w-0\"><span class=\"font-monoSpec text-[10px] font-bold uppercase block\" style=\"color: var(--ink-muted);\">" + escapeHTML(b.author) + "</span><h4 class=\"font-grotesk font-bold text-sm truncate\">" + escapeHTML(b.title) + "</h4><p class=\"text-[11px]\" style=\"color: var(--ink-muted);\">" + escapeHTML(formatBookSubtext(b)) + "</p></div><div class=\"flex items-center gap-1.5 shrink-0\"><button type="button" onclick=\"closeSavedModal(); openBookModal('" + escapeHTML(b.id) + "');\" class=\"neo-btn neo-btn-primary px-2.5 py-1 text-xs\">Beli</button><button type="button" onclick=\"toggleSaved('" + escapeHTML(b.id) + "'); openSavedModal();\" style=\"background-color: var(--bg-surface); color: #DC2626;\" class=\"neo-btn px-2 py-1 text-xs\">✕</button></div></div>"; }).join("") : "<p style=\"color: var(--ink-muted);\" class=\"text-xs py-6 text-center\">Belum ada buku yang disimpan.</p>"; document.getElementById("savedListModal").classList.remove("hidden"); }
+    function closeSavedModal() { document.getElementById("savedListModal").classList.add("hidden"); }
+    document.getElementById("savedCount").textContent = savedIds.length; renderAuthorTabs(); renderCarousel(); renderShelves(); startSlide();
   </script>
 </body>
 </html>
