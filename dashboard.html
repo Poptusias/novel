@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="white-yellow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poptusias — Studio Editor &amp; Koleksi Novel Fantasi</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+            sansBody: ['"Plus Jakarta Sans"', 'sans-serif'],
+            monoSpec: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    /* ==========================================================================
+       3 PILIHAN TEMA (Putih Kuning, Hitam Putih, Putih Hitam)
+       ========================================================================== */
+    :root,
+    html[data-theme="white-yellow"] {
+      --bg-page: #F7F6F1;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --bg-studio: #EAE6DC;
+      --ink-main: #111111;
+      --ink-muted: #525252;
+      --border-main: #111111;
+      --shadow-main: #111111;
+
+      --hero-bg: #FF5722;
+      --hero-ink: #FFFFFF;
+      --hero-sub: #FFF3ED;
+      --hero-input-bg: #FFFFFF;
+      --hero-input-ink: #111111;
+
+      --accent-bg: #FFD23F;
+      --accent-fg: #111111;
+      --cta-bg: #111111;
+      --cta-fg: #FFD23F;
+      --cta-hover-bg: #FFD23F;
+      --cta-hover-fg: #111111;
+    }
+
+    html[data-theme="black-white"] {
+      --bg-page: #0E0E0E;
+      --bg-surface: #181818;
+      --bg-subtle: #242424;
+      --bg-studio: #202020;
+      --ink-main: #F5F5F5;
+      --ink-muted: #A8A8A8;
+      --border-main: #F5F5F5;
+      --shadow-main: #F5F5F5;
+
+      --hero-bg: #1E1E1E;
+      --hero-ink: #F5F5F5;
+      --hero-sub: #CFCFCF;
+      --hero-input-bg: #0E0E0E;
+      --hero-input-ink: #F5F5F5;
+
+      --accent-bg: #FFD23F;
+      --accent-fg: #0E0E0E;
+      --cta-bg: #F5F5F5;
+      --cta-fg: #0E0E0E;
+      --cta-hover-bg: #FFD23F;
+      --cta-hover-fg: #0E0E0E;
+    }
+
+    html[data-theme="white-black"] {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F4F4F4;
+      --bg-subtle: #EAEAEA;
+      --bg-studio: #E4E4E4;
+      --ink-main: #0A0A0A;
+      --ink-muted: #555555;
+      --border-main: #0A0A0A;
+      --shadow-main: #0A0A0A;
+
+      --hero-bg: #111111;
+      --hero-ink: #FFFFFF;
+      --hero-sub: #DCDCDC;
+      --hero-input-bg: #FFFFFF;
+      --hero-input-ink: #0A0A0A;
+
+      --accent-bg: #FFD23F;
+      --accent-fg: #0A0A0A;
+      --cta-bg: #0A0A0A;
+      --cta-fg: #FFFFFF;
+      --cta-hover-bg: #FFD23F;
+      --cta-hover-fg: #0A0A0A;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .neo-box {
+      background-color: var(--bg-surface);
+      border: 3px solid var(--border-main);
+      box-shadow: 5px 5px 0px var(--shadow-main);
+    }
+
+    .neo-box-sm {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-main);
+      box-shadow: 3px 3px 0px var(--shadow-main);
+    }
+
+    .neo-box-lg {
+      background-color: var(--bg-surface);
+      border: 3px solid var(--border-main);
+      box-shadow: 6px 6px 0px var(--shadow-main);
+    }
+
+    .hero-standout-box {
+      background-color: var(--hero-bg);
+      color: var(--hero-ink);
+      border: 3px solid var(--border-main);
+      box-shadow: 6px 6px 0px var(--shadow-main);
+    }
+
+    .neo-btn {
+      border: 2px solid var(--border-main);
+      box-shadow: 2px 2px 0px var(--shadow-main);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--shadow-main);
+    }
+
+    .neo-btn-accent {
+      background-color: var(--accent-bg);
+      color: var(--accent-fg);
+    }
+
+    .neo-btn-primary {
+      background-color: var(--cta-bg);
+      color: var(--cta-fg);
+    }
+
+    .neo-btn-primary:hover {
+      background-color: var(--cta-hover-bg);
+      color: var(--cta-hover-fg);
+    }
+
+    .neo-input {
+      background-color: var(--bg-surface);
+      color: var(--ink-main);
+      border: 2px solid var(--border-main);
+      padding: 8px 11px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .neo-input:focus {
+      outline: none;
+      box-shadow: 2px 2px 0px var(--shadow-main);
+    }
+
+    /* ==========================================================================
+       AUTO-SLIDING FEATURED SHOWCASE CAROUSEL
+       ========================================================================== */
+    .featured-carousel-shell {
+      border: 3px solid var(--border-main);
+      box-shadow: 6px 6px 0px var(--shadow-main);
+      overflow: hidden;
+      position: relative;
+      background-color: var(--bg-surface);
+    }
+
+    .featured-carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .featured-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .featured-slide {
+        grid-template-columns: 1.25fr 0.95fr;
+      }
+    }
+
+    .slide-style-orange {
+      background-color: #FF5722;
+      color: #FFFFFF;
+    }
+
+    .slide-style-dark {
+      background-color: #141414;
+      color: #F7F6F1;
+    }
+
+    .slide-style-yellow {
+      background-color: #FFD23F;
+      color: #111111;
+    }
+
+    .featured-art-frame {
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      max-width: 290px;
+    }
+
+    .featured-floating-pill {
+      position: absolute;
+      bottom: -10px;
+      left: -8px;
+      transform: rotate(-3deg);
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      padding: 4px 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      z-index: 5;
+    }
+
+    /* ==========================================================================
+       PROPORTIONAL HORIZONTAL AUTHOR BOOKSHELVES
+       - Mobile (< 768px): 2 full proportional cards + peek of 3rd card (46%)
+       - Tablet (768px - 1023px): 3 full cards
+       - Desktop (>= 1024px): 4 full cards
+       ========================================================================== */
+    .shelf-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 2px 6px 12px 2px;
+      scroll-padding-left: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .shelf-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .book-card {
+      flex: 0 0 calc(46% - 6px);
+      min-width: calc(46% - 6px);
+      scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border: 3px solid var(--border-main);
+      box-shadow: 4px 4px 0px var(--shadow-main);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    @media (min-width: 768px) {
+      .book-card {
+        flex: 0 0 calc((100% - 28px) / 3);
+        min-width: calc((100% - 28px) / 3);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .book-card {
+        flex: 0 0 calc((100% - 42px) / 4);
+        min-width: calc((100% - 42px) / 4);
+      }
+    }
+
+    .book-card:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 5.5px 0px var(--shadow-main);
+    }
+
+    /* Compact Cover Frame (3 / 3.85) */
+    .book-cover-stage {
+      aspect-ratio: 3 / 3.85;
+      width: 100%;
+      padding: 12px;
+      background-color: var(--bg-studio);
+      background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0) 76%,
+        rgba(0, 0, 0, 0.08) 76.5%,
+        rgba(0, 0, 0, 0.03) 100%
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .book-cover-stage.has-real-cover {
+      padding: 0;
+    }
+
+    .book-3d-mockup {
+      height: 100%;
+      aspect-ratio: 2 / 2.85;
+      position: relative;
+      display: flex;
+      filter: drop-shadow(3px 5px 5px rgba(0, 0, 0, 0.34));
+      transition: transform 0.16s ease;
+    }
+
+    .book-card:hover .book-3d-mockup {
+      transform: translateY(-2px) rotate(-1deg) scale(1.02);
+    }
+
+    .book-3d-board {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid #111111;
+      position: relative;
+      overflow: hidden;
+      background-color: #161616;
+      z-index: 2;
+    }
+
+    .book-3d-crease {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 7px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.58) 0%,
+        rgba(255, 255, 255, 0.24) 38%,
+        rgba(0, 0, 0, 0.38) 70%,
+        transparent 100%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .book-3d-page-edge {
+      position: absolute;
+      top: 2px;
+      right: -4px;
+      bottom: 2px;
+      width: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #F7F5EE 0px,
+        #F7F5EE 1px,
+        #CFCAC0 1px,
+        #CFCAC0 2px
+      );
+      border-top: 1.5px solid #111111;
+      border-right: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      z-index: 1;
+    }
+
+    .book-card-body {
+      border-top: 2px solid var(--border-main);
+      padding: 10px 11px 11px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    @media (min-width: 768px) {
+      .book-card-body {
+        padding: 12px 14px 14px;
+      }
+    }
+
+    .book-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+      margin: 0;
+    }
+
+    .book-card-subtitle {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 4px 0 10px;
+      line-height: 1.35;
+    }
+
+    .book-card-cta {
+      margin-top: auto;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 12px;
+      text-align: center;
+      display: block;
+    }
+
+    .slide-progress-bg {
+      height: 6px;
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--border-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background-color: var(--accent-bg);
+      transition: width 0.15s ease, transform 0.15s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       1. TOP STUDIO BAR (HANYA TAMPIL DI editor.html, TIDAK IKUT DI-EXPORT)
+       ======================================================================== -->
+  <header
+    style="background-color: var(--bg-surface); border-color: var(--border-main);"
+    class="sticky top-0 z-40 border-b-3 px-3 py-2.5 sm:px-6"
+  >
+    <div class="max-w-6xl mx-auto flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+      <!-- Kiri: Badge Lokal & Switcher Tab -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span
+          style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);"
+          class="px-2.5 py-1 border-2 font-monoSpec text-[11px] font-bold uppercase tracking-wider"
+        >
+          POPTUSIAS STUDIO • LOKAL
+        </span>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            id="tabEditorBtn"
+            type="button"
+            onclick="switchWorkspaceMode('editor')"
+            class="neo-btn neo-btn-accent px-2.5 py-1.5 text-xs sm:text-sm"
+          >
+            1. Dashboard Editor
+          </button>
+          <button
+            id="tabPreviewBtn"
+            type="button"
+            onclick="switchWorkspaceMode('preview')"
+            style="background-color: var(--bg-surface); color: var(--ink-main);"
+            class="neo-btn px-2.5 py-1.5 text-xs sm:text-sm"
+          >
+            2. Pratinjau Website
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanan: Import & Export index.html Bersih -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label
+          style="background-color: var(--bg-surface); color: var(--ink-main);"
+          class="neo-btn px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5 whitespace-nowrap"
+          title="Muat ulang file index.html yang pernah diekspor atau cadangan JSON"
+        >
+          <span>📂 Import index.html / JSON</span>
+          <input
+            id="importFileInput"
+            type="file"
+            accept=".html,.htm,.json"
+            class="hidden"
+            onchange="handleImportFile(event)"
+          />
+        </label>
+
+        <button
+          type="button"
+          onclick="downloadCleanPublicHTML()"
+          class="neo-btn neo-btn-primary flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm flex items-center justify-center gap-1.5"
+        >
+          <span>⬇ Export index.html (Publik Bersih)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       WORKSPACE 1: DASHBOARD EDITOR
+       ======================================================================== -->
+  <main id="editorWorkspace" class="max-w-6xl w-full mx-auto px-3.5 py-5 sm:px-6 sm:py-7 flex-1">
+    <!-- Sub-Tab Navigasi Dashboard -->
+    <div class="grid grid-cols-3 gap-2 mb-5">
+      <button
+        id="dashSubBtn-general"
+        type="button"
+        onclick="switchDashboardSubtab('general')"
+        class="neo-btn neo-btn-accent py-2.5 px-2 sm:px-4 text-xs sm:text-sm text-center"
+      >
+        Header, Tema &amp; Rak Penulis
+      </button>
+      <button
+        id="dashSubBtn-slider"
+        type="button"
+        onclick="switchDashboardSubtab('slider')"
+        style="background-color: var(--bg-surface); color: var(--ink-main);"
+        class="neo-btn py-2.5 px-2 sm:px-4 text-xs sm:text-sm text-center"
+      >
+        Slider Pilihan (Auto-Slide)
+      </button>
+      <button
+        id="dashSubBtn-books"
+        type="button"
+        onclick="switchDashboardSubtab('books')"
+        style="background-color: var(--bg-surface); color: var(--ink-main);"
+        class="neo-btn py-2.5 px-2 sm:px-4 text-xs sm:text-sm text-center"
+      >
+        Kelola Koleksi Buku (<span id="subtabBookCount">26</span>)
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         SUB-TAB A: HEADER, TEMA & RAK PENULIS
+         ====================================================================== -->
+    <div id="dashPanel-general" class="space-y-6">
+      <!-- Tema Website Publik -->
+      <section class="neo-box p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-grotesk text-base sm:text-lg font-bold">
+              Tema Tampilan Website Publik
+            </h2>
+            <p style="color: var(--ink-muted);" class="text-xs">
+              Tema pilihanmu terkunci otomatis ke file <code class="font-monoSpec">index.html</code> hasil ekspor (tanpa tombol tema di navbar publik).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openConfirmResetModal()"
+            style="background-color: var(--bg-subtle); color: var(--ink-main);"
+            class="neo-btn px-3 py-1.5 text-xs"
+          >
+            ↺ Reset Default
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <button
+            type="button"
+            data-theme-choice="white-yellow"
+            onclick="setActiveTheme('white-yellow', true)"
+            class="theme-swatch-btn border-2 p-3 text-left cursor-pointer"
+            style="background-color: #F7F6F1; color: #111111; border-color: #111111;"
+          >
+            <div class="flex items-center gap-1.5 mb-2">
+              <span class="w-4 h-4 border border-[#111111] bg-[#FF5722] inline-block"></span>
+              <span class="w-4 h-4 border border-[#111111] bg-[#FFD23F] inline-block"></span>
+              <span class="w-4 h-4 border border-[#111111] bg-[#111111] inline-block"></span>
+            </div>
+            <div class="font-grotesk font-bold text-xs sm:text-sm">Putih Kuning</div>
+            <div class="font-monoSpec text-[10px] opacity-75 mt-0.5">Hero Oranye + Kuning</div>
+          </button>
+
+          <button
+            type="button"
+            data-theme-choice="black-white"
+            onclick="setActiveTheme('black-white', true)"
+            class="theme-swatch-btn border-2 p-3 text-left cursor-pointer"
+            style="background-color: #0E0E0E; color: #F5F5F5; border-color: #F5F5F5;"
+          >
+            <div class="flex items-center gap-1.5 mb-2">
+              <span class="w-4 h-4 border border-[#F5F5F5] bg-[#1E1E1E] inline-block"></span>
+              <span class="w-4 h-4 border border-[#F5F5F5] bg-[#F5F5F5] inline-block"></span>
+              <span class="w-4 h-4 border border-[#F5F5F5] bg-[#FFD23F] inline-block"></span>
+            </div>
+            <div class="font-grotesk font-bold text-xs sm:text-sm">Hitam Putih</div>
+            <div class="font-monoSpec text-[10px] opacity-75 mt-0.5">Dark Kontras Tinggi</div>
+          </button>
+
+          <button
+            type="button"
+            data-theme-choice="white-black"
+            onclick="setActiveTheme('white-black', true)"
+            class="theme-swatch-btn border-2 p-3 text-left cursor-pointer"
+            style="background-color: #FFFFFF; color: #0A0A0A; border-color: #0A0A0A;"
+          >
+            <div class="flex items-center gap-1.5 mb-2">
+              <span class="w-4 h-4 border border-[#0A0A0A] bg-[#FFFFFF] inline-block"></span>
+              <span class="w-4 h-4 border border-[#0A0A0A] bg-[#111111] inline-block"></span>
+              <span class="w-4 h-4 border border-[#0A0A0A] bg-[#FFD23F] inline-block"></span>
+            </div>
+            <div class="font-grotesk font-bold text-xs sm:text-sm">Putih Hitam</div>
+            <div class="font-monoSpec text-[10px] opacity-75 mt-0.5">Editorial Monokrom</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Edit Teks Hero Header -->
+      <section class="neo-box p-4 sm:p-5">
+        <div class="mb-3">
+          <h2 class="font-grotesk text-base sm:text-lg font-bold">
+            Edit Judul &amp; Subteks Hero Header
+          </h2>
+          <p style="color: var(--ink-muted);" class="text-xs">
+            Teks utama di dalam kotak header paling atas halaman publik.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Judul Utama Hero
+            </label>
+            <input
+              id="heroTitleInput"
+              type="text"
+              oninput="updateHeroTexts()"
+              class="neo-input font-grotesk font-bold text-sm"
+            />
+          </div>
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Subteks Hero
+            </label>
+            <textarea
+              id="heroSubtextInput"
+              rows="2"
+              oninput="updateHeroTexts()"
+              class="neo-input text-xs sm:text-sm"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tambah Rak Penulis Baru & Kelola Daftar Rak -->
+      <section class="neo-box p-4 sm:p-5">
+        <div class="mb-4">
+          <h2 class="font-grotesk text-base sm:text-lg font-bold">
+            Tambah Rak Penulis Baru
+          </h2>
+          <p style="color: var(--ink-muted);" class="text-xs">
+            Menambahkan penulis baru (misalnya <strong>Frank Herbert</strong>) langsung memunculkan tab filter penulis di kotak Hero dan kontainer rak horizontal baru di halaman utama.
+          </p>
+        </div>
+
+        <form
+          onsubmit="handleAddShelf(event)"
+          style="background-color: var(--bg-subtle); border-color: var(--border-main);"
+          class="border-2 p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+        >
+          <div class="sm:col-span-5">
+            <label class="block font-monoSpec text-[10px] font-bold uppercase mb-1">
+              Nama Penulis *
+            </label>
+            <input
+              id="newShelfAuthorInput"
+              type="text"
+              required
+              placeholder="Contoh: Frank Herbert"
+              class="neo-input font-grotesk font-bold"
+            />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block font-monoSpec text-[10px] font-bold uppercase mb-1">
+              Tagline Rak / Semesta
+            </label>
+            <input
+              id="newShelfTaglineInput"
+              type="text"
+              placeholder="Contoh: Dune Chronicles & Sci-Fi Epics"
+              class="neo-input"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="neo-btn neo-btn-accent w-full py-2 px-3 text-xs sm:text-sm">
+              + Tambah Rak
+            </button>
+          </div>
+        </form>
+
+        <div id="shelvesManagerList" class="space-y-2.5"></div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-TAB B: SLIDER PILIHAN (AUTO-SLIDE)
+         ====================================================================== -->
+    <div id="dashPanel-slider" class="hidden space-y-6">
+      <section class="neo-box p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2" style="border-color: var(--border-main);">
+          <div>
+            <h2 class="font-grotesk text-base sm:text-lg font-bold">
+              Slider Otomatis Produk Pilihan Poptusias
+            </h2>
+            <p style="color: var(--ink-muted);" class="text-xs mt-0.5">
+              Tampil penuh tepat di bawah kotak Hero Header untuk memamerkan paket khusus, panduan lore, atau merchandise di luar rak buku penulis.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="toggleSliderVisibilityBtn"
+              type="button"
+              onclick="toggleAutoSliderEnabled()"
+              class="neo-btn neo-btn-accent px-3 py-2 text-xs"
+            >
+              ✓ Auto-Slider Aktif
+            </button>
+            <button
+              type="button"
+              onclick="openSlideFormModal()"
+              class="neo-btn neo-btn-primary px-3.5 py-2 text-xs"
+            >
+              + Tambah Slide Baru
+            </button>
+          </div>
+        </div>
+
+        <div id="slidesManagerList" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-TAB C: KELOLA KOLEKSI BUKU (26+)
+         ====================================================================== -->
+    <div id="dashPanel-books" class="hidden space-y-5">
+      <section class="neo-box p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-grotesk text-base sm:text-lg font-bold">
+              Kelola Koleksi Buku (<span id="editorBookCount">26</span>)
+            </h2>
+            <p style="color: var(--ink-muted);" class="text-xs">
+              Kelola judul, rak penulis, subteks <strong>Bahasa • Nama Toko</strong>, estimasi harga modal, sampul, dan tautan afiliasi.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="editorSearchInput"
+              type="text"
+              placeholder="Cari judul, bahasa, atau toko..."
+              oninput="renderEditorBookList()"
+              class="neo-input text-xs sm:text-sm w-full sm:w-56"
+            />
+            <button
+              type="button"
+              onclick="openBookFormModal()"
+              class="neo-btn neo-btn-accent px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap"
+            >
+              + Tambah Buku Baru
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="editorAuthorTabs"
+          class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-3 border-b-2"
+          style="border-color: var(--border-main);"
+        ></div>
+
+        <div id="editorBookList" class="space-y-2.5"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       WORKSPACE 2: PRATINJAU WEBSITE PUBLIK
+       ======================================================================== -->
+  <div id="previewWorkspace" class="hidden flex-1 flex flex-col">
+    <div
+      style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);"
+      class="border-b-2 px-3 py-1.5 text-center font-monoSpec text-[11px] font-bold"
+    >
+      PRATINJAU WEBSITE PUBLIK — Sama persis dengan hasil Export index.html
+    </div>
+    <div id="publicPreviewMount" class="flex-1 flex flex-col"></div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL TAMBAH / EDIT BUKU
+       ======================================================================== -->
+  <div
+    id="bookFormModal"
+    class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div
+      class="neo-box-lg w-full max-w-lg max-h-[92vh] overflow-y-auto p-4 sm:p-6"
+      style="background-color: var(--bg-page);"
+    >
+      <div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-main);">
+        <h3 id="bookFormModalTitle" class="font-grotesk text-lg font-bold">
+          Edit Buku &amp; Link Afiliasi
+        </h3>
+        <button
+          type="button"
+          onclick="closeBookFormModal()"
+          style="background-color: var(--bg-surface); color: var(--ink-main);"
+          class="neo-btn px-2.5 py-1 text-xs"
+        >
+          ✕ Tutup
+        </button>
+      </div>
+
+      <form id="bookForm" onsubmit="saveBookFromForm(event)" class="space-y-3.5">
+        <input type="hidden" id="fieldBookId" />
+
+        <div class="flex gap-3 items-start">
+          <div
+            id="formCoverPreview"
+            class="w-20 aspect-[2/2.85] border-2 shrink-0 overflow-hidden"
+            style="border-color: var(--border-main); background-color: var(--bg-studio);"
+          ></div>
+          <div class="flex-1">
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              URL Gambar Sampul (Opsional)
+            </label>
+            <input
+              type="url"
+              id="fieldCoverUrl"
+              placeholder="https://... (kosongkan untuk cover 3D ilustrasi)"
+              oninput="updateFormCoverPreview()"
+              class="neo-input text-xs"
+            />
+            <p style="color: var(--ink-muted);" class="text-[11px] mt-1">
+              Gambar sampul asli akan otomatis memenuhi bingkai kartu secara proporsional.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Judul Buku *
+          </label>
+          <input
+            type="text"
+            id="fieldTitle"
+            required
+            placeholder="Contoh: Dune"
+            oninput="updateFormCoverPreview()"
+            class="neo-input font-grotesk font-bold text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Rak Penulis *
+            </label>
+            <select
+              id="fieldShelfAuthor"
+              onchange="updateFormCoverPreview()"
+              class="neo-input font-grotesk font-bold cursor-pointer"
+            ></select>
+          </div>
+
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Estimasi Harga (Tampil di Modal)
+            </label>
+            <input
+              type="text"
+              id="fieldPrice"
+              placeholder="Contoh: Rp 295.000"
+              class="neo-input font-monoSpec font-bold"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Bahasa Buku (Subteks Kartu) *
+            </label>
+            <input
+              type="text"
+              id="fieldLanguage"
+              list="languageSuggestions"
+              required
+              placeholder="Contoh: Bhs. Inggris"
+              class="neo-input"
+            />
+            <datalist id="languageSuggestions">
+              <option value="Bhs. Inggris"></option>
+              <option value="Bhs. Indonesia"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Nama Toko Buku (Subteks Kartu) *
+            </label>
+            <input
+              type="text"
+              id="fieldStoreName"
+              list="storeSuggestions"
+              required
+              placeholder="Contoh: Periplus"
+              class="neo-input"
+            />
+            <datalist id="storeSuggestions">
+              <option value="Periplus"></option>
+              <option value="Gramedia"></option>
+              <option value="Kinokuniya"></option>
+              <option value="Shopee"></option>
+              <option value="Tokopedia"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Link Afiliasi Utama
+          </label>
+          <input
+            type="url"
+            id="fieldPrimaryUrl"
+            placeholder="https://..."
+            class="neo-input font-monoSpec text-xs"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Link Shopee (Opsional)
+            </label>
+            <input
+              type="url"
+              id="fieldShopeeUrl"
+              placeholder="https://shope.ee/..."
+              class="neo-input font-monoSpec text-xs"
+            />
+          </div>
+
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Link Tokopedia (Opsional)
+            </label>
+            <input
+              type="url"
+              id="fieldTokopediaUrl"
+              placeholder="https://tokopedia.link/..."
+              class="neo-input font-monoSpec text-xs"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Catatan Edisi / Urutan Baca (Opsional)
+          </label>
+          <textarea
+            id="fieldNote"
+            rows="2"
+            placeholder="Catatan singkat di dalam modal detail buku..."
+            class="neo-input text-xs"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t-2" style="border-color: var(--border-main);">
+          <button
+            type="button"
+            onclick="closeBookFormModal()"
+            style="background-color: var(--bg-surface); color: var(--ink-main);"
+            class="neo-btn px-4 py-2 text-xs sm:text-sm"
+          >
+            Batal
+          </button>
+          <button type="submit" class="neo-btn neo-btn-accent px-5 py-2 text-xs sm:text-sm">
+            ✓ Simpan Buku
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL TAMBAH / EDIT SLIDE AUTO-SHOWCASE
+       ======================================================================== -->
+  <div
+    id="slideFormModal"
+    class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div
+      class="neo-box-lg w-full max-w-lg max-h-[92vh] overflow-y-auto p-4 sm:p-6"
+      style="background-color: var(--bg-page);"
+    >
+      <div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-main);">
+        <h3 id="slideFormModalTitle" class="font-grotesk text-lg font-bold">
+          Edit Slide Pilihan Poptusias
+        </h3>
+        <button
+          type="button"
+          onclick="closeSlideFormModal()"
+          style="background-color: var(--bg-surface); color: var(--ink-main);"
+          class="neo-btn px-2.5 py-1 text-xs"
+        >
+          ✕ Tutup
+        </button>
+      </div>
+
+      <form onsubmit="saveSlideFromForm(event)" class="space-y-3">
+        <input type="hidden" id="fieldSlideId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Badge Kategori *
+            </label>
+            <input
+              id="fieldSlideBadge"
+              type="text"
+              required
+              placeholder="Contoh: PILIHAN POPTUSIAS • KOLEKTOR"
+              class="neo-input font-monoSpec text-xs"
+            />
+          </div>
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Warna Latar Slide *
+            </label>
+            <select id="fieldSlideStyle" class="neo-input font-grotesk font-bold cursor-pointer">
+              <option value="orange">Oranye Cerah (#FF5722)</option>
+              <option value="dark">Hitam Editorial (#141414)</option>
+              <option value="yellow">Kuning Aksen (#FFD23F)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Judul Utama Slide *
+          </label>
+          <input
+            id="fieldSlideHeadline"
+            type="text"
+            required
+            placeholder="Contoh: Paket Lengkap Middle-earth Illustrated Edition"
+            class="neo-input font-grotesk font-bold text-sm"
+          />
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Deskripsi Singkat *
+          </label>
+          <textarea
+            id="fieldSlideDesc"
+            rows="2"
+            required
+            placeholder="Deskripsi singkat produk pilihan..."
+            class="neo-input text-xs"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Tag Toko / Label Highlight
+            </label>
+            <input
+              id="fieldSlidePill"
+              type="text"
+              placeholder="Contoh: Periplus • Hardcover"
+              class="neo-input font-grotesk font-bold"
+            />
+          </div>
+          <div>
+            <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+              Teks Tombol CTA *
+            </label>
+            <input
+              id="fieldSlideCtaLabel"
+              type="text"
+              required
+              value="Lihat Pilihan ↗"
+              class="neo-input font-grotesk font-bold"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            Link Afiliasi Tujuan *
+          </label>
+          <input
+            id="fieldSlideUrl"
+            type="url"
+            required
+            placeholder="https://..."
+            class="neo-input font-monoSpec text-xs"
+          />
+        </div>
+
+        <div>
+          <label class="block font-monoSpec text-[11px] font-bold uppercase mb-1">
+            URL Gambar Produk (Opsional)
+          </label>
+          <input
+            id="fieldSlideImageUrl"
+            type="url"
+            placeholder="https://... (kosongkan untuk ilustrasi SVG otomatis)"
+            class="neo-input font-monoSpec text-xs"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t-2" style="border-color: var(--border-main);">
+          <button
+            type="button"
+            onclick="closeSlideFormModal()"
+            style="background-color: var(--bg-surface); color: var(--ink-main);"
+            class="neo-btn px-4 py-2 text-xs sm:text-sm"
+          >
+            Batal
+          </button>
+          <button type="submit" class="neo-btn neo-btn-accent px-5 py-2 text-xs sm:text-sm">
+            ✓ Simpan Slide
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL DETAIL BUKU & WISHLIST (PRATINJAU WEBSITE)
+       ======================================================================== -->
+  <div
+    id="publicDetailModal"
+    class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
+    onclick="if(event.target === this) closePublicDetailModal()"
+  >
+    <div
+      class="neo-box-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-6"
+      style="background-color: var(--bg-surface);"
+    >
+      <div id="publicDetailModalBody"></div>
+    </div>
+  </div>
+
+  <div
+    id="publicWishlistModal"
+    class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
+    onclick="if(event.target === this) closePublicWishlistModal()"
+  >
+    <div
+      class="neo-box-lg w-full max-w-md max-h-[85vh] overflow-y-auto p-4 sm:p-6"
+      style="background-color: var(--bg-surface);"
+    >
+      <div id="publicWishlistModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL KONFIRMASI RESET DEFAULT
+       ======================================================================== -->
+  <div
+    id="confirmResetModal"
+    class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4"
+  >
+    <div class="neo-box-lg w-full max-w-sm p-5" style="background-color: var(--bg-surface);">
+      <h3 class="font-grotesk text-lg font-bold mb-2">Reset ke Data Default?</h3>
+      <p style="color: var(--ink-muted);" class="text-xs sm:text-sm mb-4">
+        Semua perubahan rak penulis, slide pilihan, dan 26 buku akan dikembalikan ke pengaturan awal.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button
+          type="button"
+          onclick="document.getElementById('confirmResetModal').classList.add('hidden')"
+          style="background-color: var(--bg-surface); color: var(--ink-main);"
+          class="neo-btn px-3.5 py-2 text-xs"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="executeResetState()"
+          class="neo-btn neo-btn-accent px-3.5 py-2 text-xs"
+        >
+          Ya, Reset Default
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toastBox"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden neo-box-sm px-4 py-2.5 font-monoSpec text-xs font-bold text-center max-w-[92vw]"
+    style="background-color: var(--accent-bg); color: var(--accent-fg);"
+  ></div>
+
+  <!-- ========================================================================
+       DATA & LOGIKA STUDIO (ZERO-ERROR STRING CONCATENATION)
+       ======================================================================== -->
+  <script>
+    var DEFAULT_STATE = {
+      theme: 'white-yellow',
+      heroTitle: 'Rak Koleksi Novel Fantasi Pilihan',
+      heroSubtext: 'Geser ke samping untuk melihat koleksi tiap penulis, atau klik Cek Buku & Harga.',
+      sliderEnabled: true,
+      shelves: [
+        { id: 'shelf-tolkien', author: 'J.R.R. Tolkien', tagline: 'Middle-earth & Legendarium' },
+        { id: 'shelf-grrm', author: 'George R.R. Martin', tagline: 'Westeros & A Song of Ice and Fire' },
+        { id: 'shelf-lewis', author: 'C.S. Lewis', tagline: 'Narnia & Space Trilogy' },
+        { id: 'shelf-rowling', author: 'J.K. Rowling', tagline: 'Wizarding World' }
+      ],
+      slides: [
+        {
+          id: 'slide-1',
+          badge: 'PILIHAN POPTUSIAS • EDISI KOLEKTOR',
+          headline: 'Paket Lengkap Middle-earth Illustrated Edition',
+          description: 'Koleksi lengkap The Hobbit, The Lord of the Rings, dan The Silmarillion berilustrasi penuh oleh Alan Lee & Ted Nasmith.',
+          pillText: 'Periplus • Illustrated',
+          ctaLabel: 'Lihat Pilihan ↗',
+          productUrl: 'https://poptusias.carrd.co',
+          imageUrl: '',
+          style: 'orange',
+          artVariant: 'atlas'
+        },
+        {
+          id: 'slide-2',
+          badge: 'LORE & PETA • WESTEROS',
+          headline: 'Koleksi Lore & Peta Westeros Hardcover',
+          description: 'The World of Ice & Fire serta peta kain Seven Kingdoms untuk menemani pembacaan seri A Song of Ice and Fire.',
+          pillText: 'Kinokuniya • Hardcover',
+          ctaLabel: 'Lihat Pilihan ↗',
+          productUrl: 'https://collshop.carrd.co',
+          imageUrl: '',
+          style: 'dark',
+          artVariant: 'tapestry'
+        },
+        {
+          id: 'slide-3',
+          badge: 'AKSESORI MEMBACA • POPTUSIAS PICK',
+          headline: 'Merchandise & Pembatas Buku Eksklusif Poptusias',
+          description: 'Pembatas buku kuningan ukir bertema fantasi klasik dan jurnal catatan baca berjilid keras untuk kolektor.',
+          pillText: 'Shopee • Edisi Terbatas',
+          ctaLabel: 'Lihat Pilihan ↗',
+          productUrl: 'https://poptusias.carrd.co',
+          imageUrl: '',
+          style: 'yellow',
+          artVariant: 'journal'
+        }
+      ],
+      books: [
+        // J.R.R. TOLKIEN (8 BUKU)
+        { id: 'tolkien-silmarillion', author: 'J.R.R. Tolkien', title: 'The Silmarillion', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 420.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Illustrated Hardcover. Mitologi penciptaan Arda, sejarah para Elf di Zaman Pertama, dan asal-usul Morgoth Bauglir.' },
+        { id: 'tolkien-hurin', author: 'J.R.R. Tolkien', title: 'The Children of Húrin', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 365.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Hardcover Edition. Kisah tragedi epik Túrin Turambar melawan naga Glaurung yang disunting utuh oleh Christopher Tolkien.' },
+        { id: 'tolkien-beren', author: 'J.R.R. Tolkien', title: 'Beren and Lúthien', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 375.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Hardcover Edition. Kisah cinta legendaris di Middle-earth antara Beren dan Lúthien dalam merebut permata Silmaril.' },
+        { id: 'tolkien-gondolin', author: 'J.R.R. Tolkien', title: 'The Fall of Gondolin', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 375.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Hardcover Edition. Kisah pertama semesta Middle-earth tentang pengepungan kota peri tersembunyi Gondolin.' },
+        { id: 'tolkien-hobbit', author: 'J.R.R. Tolkien', title: 'The Hobbit', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 390.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Illustrated Edition. Pintu masuk terbaik ke Middle-earth bersama Bilbo Baggins, Gandalf, dan 13 kurcaci.' },
+        { id: 'tolkien-lotr-box', author: 'J.R.R. Tolkien', title: 'The Lord of the Rings Box Set', language: 'Bhs. Inggris', storeName: 'Kinokuniya', price: 'Rp 680.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Paperback 3-Book Set. Paket lengkap trilogi The Fellowship of the Ring, The Two Towers, dan The Return of the King.' },
+        { id: 'tolkien-unfinished', author: 'J.R.R. Tolkien', title: 'Unfinished Tales', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 285.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Paperback Edition. Catatan mendalam tentang pulau Númenor, asal-usul para Istari, dan sejarah Galadriel.' },
+        { id: 'tolkien-numenor', author: 'J.R.R. Tolkien', title: 'The Fall of Númenor', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 395.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Hardcover Edition. Kompilasi kronologis seluruh kisah Zaman Kedua Middle-earth hingga kejatuhan Númenor.' },
+
+        // GEORGE R.R. MARTIN (8 BUKU)
+        { id: 'grrm-agot', author: 'George R.R. Martin', title: 'A Game of Thrones', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 245.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'ASOIAF Book 1. Jilid pembuka seri A Song of Ice and Fire: intrik perebutan Iron Throne dan ancaman di balik The Wall.' },
+        { id: 'grrm-acok', author: 'George R.R. Martin', title: 'A Clash of Kings', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 255.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'ASOIAF Book 2. Perang Lima Raja memecah Westeros saat Tyrion Lannister mempertahankan King’s Landing.' },
+        { id: 'grrm-asos', author: 'George R.R. Martin', title: 'A Storm of Swords', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 275.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'ASOIAF Book 3. Jilid puncak terbaik dalam seri ASOIAF dengan alur paling intens di Westeros.' },
+        { id: 'grrm-affc', author: 'George R.R. Martin', title: 'A Feast for Crows', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 255.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'ASOIAF Book 4. Dampak pascaperang di King’s Landing, Iron Islands, serta intrik politik di Dorne.' },
+        { id: 'grrm-adwd', author: 'George R.R. Martin', title: 'A Dance with Dragons', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 285.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'ASOIAF Book 5. Perjalanan Daenerys Targaryen di Meereen dan kepemimpinan Jon Snow di Night’s Watch.' },
+        { id: 'grrm-fire-blood', author: 'George R.R. Martin', title: 'Fire & Blood', language: 'Bhs. Inggris', storeName: 'Kinokuniya', price: 'Rp 450.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Targaryen History. Sejarah 300 tahun dinasti Targaryen dari Aegon I hingga Dance of the Dragons.' },
+        { id: 'grrm-knight', author: 'George R.R. Martin', title: 'A Knight of the Seven Kingdoms', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 340.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Dunk & Egg Novellas. Tiga kisah petualangan Ser Duncan the Tall dan Egg 90 tahun sebelum era Robert Baratheon.' },
+        { id: 'grrm-bundle', author: 'George R.R. Martin', title: 'Bundle Buku ASOIAF (1–5)', language: 'Bhs. Inggris', storeName: 'Tokopedia', price: 'Rp 1.150.000', primaryUrl: 'https://collshop.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: '5-Book Box Set. Paket koleksi lengkap 5 buku utama A Song of Ice and Fire dalam satu boks seragam.' },
+
+        // C.S. LEWIS (3 BUKU)
+        { id: 'lewis-narnia-set', author: 'C.S. Lewis', title: 'The Chronicles of Narnia Box Set', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 650.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: '7-Book Set. Koleksi lengkap 7 buku dunia Narnia dalam satu boks edisi klasik.' },
+        { id: 'lewis-wardrobe', author: 'C.S. Lewis', title: 'The Lion, the Witch and the Wardrobe', language: 'Bhs. Indonesia', storeName: 'Gramedia', price: 'Rp 125.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Edisi Terjemahan Bahasa Indonesia. Empat bersaudara Pevensie memasuki lemari ajaib menuju Narnia.' },
+        { id: 'lewis-silent-planet', author: 'C.S. Lewis', title: 'Out of the Silent Planet', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 210.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Space Trilogy #1. Karya fantasi-kosmik dewasa C.S. Lewis yang terinspirasi diskusi mitologi bersama J.R.R. Tolkien.' },
+
+        // J.K. ROWLING (7 BUKU)
+        { id: 'rowling-hp1', author: 'J.K. Rowling', title: "Harry Potter and the Philosopher's Stone", language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 215.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 1. Tahun pertama Harry Potter di Hogwarts dan misteri Batu Bertuah.' },
+        { id: 'rowling-hp2', author: 'J.K. Rowling', title: 'Harry Potter and the Chamber of Secrets', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 215.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 2. Teror Kamar Rahasia kembali menghantui Hogwarts di tahun kedua Harry.' },
+        { id: 'rowling-hp3', author: 'J.K. Rowling', title: 'Harry Potter and the Prisoner of Azkaban', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 225.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 3. Pelarian Sirius Black dari Azkaban dan rahasia masa lalu orang tua Harry.' },
+        { id: 'rowling-hp4', author: 'J.K. Rowling', title: 'Harry Potter and the Goblet of Fire', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 265.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 4. Turnamen Triwizard antar-sekolah sihir dan kebangkitan kembali Lord Voldemort.' },
+        { id: 'rowling-hp5', author: 'J.K. Rowling', title: 'Harry Potter and the Order of the Phoenix', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 285.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 5. Pembentukan Dumbledore’s Army dan perlawanan di Kementerian Sihir.' },
+        { id: 'rowling-hp6', author: 'J.K. Rowling', title: 'Harry Potter and the Half-Blood Prince', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 265.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 6. Penelusuran ingatan masa lalu Voldemort bersama Albus Dumbledore.' },
+        { id: 'rowling-hp7', author: 'J.K. Rowling', title: 'Harry Potter and the Deathly Hallows', language: 'Bhs. Inggris', storeName: 'Periplus', price: 'Rp 275.000', primaryUrl: 'https://poptusias.carrd.co', shopeeUrl: '', tokopediaUrl: '', coverUrl: '', note: 'Book 7. Perburuan Horcrux terakhir dan pertempuran penentu di Kastil Hogwarts.' }
+      ]
+    };
+
+    var STORAGE_KEY_STATE = 'poptusias_cms_state_v8';
+    var STORAGE_KEY_SAVED = 'poptusias_cms_saved_v8';
+
+    var state = null;
+    var activeDashSubtab = 'general';
+    var editorAuthorFilter = 'ALL';
+    var previewAuthorFilter = 'ALL';
+    var previewSearchQuery = '';
+    var previewSavedIds = [];
+    var previewSlideIdx = 0;
+    var previewSlideTimer = null;
+    var previewSlidePaused = false;
+    var touchStartX = 0;
+
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.shelves) && Array.isArray(parsed.books)) {
+            if (!Array.isArray(parsed.slides)) parsed.slides = cloneObj(DEFAULT_STATE.slides);
+            if (typeof parsed.sliderEnabled !== 'boolean') parsed.sliderEnabled = true;
+            if (!parsed.heroTitle) parsed.heroTitle = DEFAULT_STATE.heroTitle;
+            if (!parsed.heroSubtext) parsed.heroSubtext = DEFAULT_STATE.heroSubtext;
+            if (!parsed.theme) parsed.theme = 'white-yellow';
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return cloneObj(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+      } catch (e) {
+        showToast('Gagal menyimpan ke penyimpanan lokal browser.');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBookSubtext(book) {
+      var l = (book.language || '').trim();
+      var s = (book.storeName || '').trim();
+      if (l && s) return l + ' • ' + s;
+      return l || s || 'Bhs. Inggris • Periplus';
+    }
+
+    function showToast(msg) {
+      var box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        box.classList.add('hidden');
+      }, 2500);
+    }
+
+    /* ==========================================================================
+       1. INITIALIZATION & THEME / WORKSPACE SWITCHING
+       ========================================================================== */
+    function initStudio() {
+      state = loadState();
+      try {
+        var rawSaved = localStorage.getItem(STORAGE_KEY_SAVED);
+        if (rawSaved) previewSavedIds = JSON.parse(rawSaved) || [];
+      } catch (e) {}
+
+      document.getElementById('heroTitleInput').value = state.heroTitle;
+      document.getElementById('heroSubtextInput').value = state.heroSubtext;
+
+      setActiveTheme(state.theme, false);
+      updateBookCountsUI();
+      renderShelvesManagerList();
+      renderSlidesManagerList();
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+    }
+
+    function setActiveTheme(themeKey, notify) {
+      if (['white-yellow', 'black-white', 'white-black'].indexOf(themeKey) === -1) {
+        themeKey = 'white-yellow';
+      }
+      state.theme = themeKey;
+      document.documentElement.setAttribute('data-theme', themeKey);
+      saveState();
+
+      var swatches = document.querySelectorAll('.theme-swatch-btn');
+      for (var i = 0; i < swatches.length; i++) {
+        var btn = swatches[i];
+        var isSelected = btn.getAttribute('data-theme-choice') === themeKey;
+        btn.style.boxShadow = isSelected ? '4px 4px 0px #FFD23F' : 'none';
+        btn.style.transform = isSelected ? 'translate(-2px, -2px)' : 'none';
+      }
+
+      if (!document.getElementById('previewWorkspace').classList.contains('hidden')) {
+        renderPublicPreview();
+      }
+
+      if (notify) {
+        var labels = {
+          'white-yellow': 'Putih Kuning',
+          'black-white': 'Hitam Putih',
+          'white-black': 'Putih Hitam'
+        };
+        showToast('Tema diubah ke: ' + labels[themeKey]);
+      }
+    }
+
+    function switchWorkspaceMode(mode) {
+      var editorEl = document.getElementById('editorWorkspace');
+      var previewEl = document.getElementById('previewWorkspace');
+      var tabEditor = document.getElementById('tabEditorBtn');
+      var tabPreview = document.getElementById('tabPreviewBtn');
+
+      if (mode === 'editor') {
+        stopAutoSlideTimer();
+        editorEl.classList.remove('hidden');
+        previewEl.classList.add('hidden');
+        tabEditor.className = 'neo-btn neo-btn-accent px-2.5 py-1.5 text-xs sm:text-sm';
+        tabEditor.style.backgroundColor = '';
+        tabEditor.style.color = '';
+        tabPreview.className = 'neo-btn px-2.5 py-1.5 text-xs sm:text-sm';
+        tabPreview.style.backgroundColor = 'var(--bg-surface)';
+        tabPreview.style.color = 'var(--ink-main)';
+        updateBookCountsUI();
+        renderShelvesManagerList();
+        renderSlidesManagerList();
+        renderEditorAuthorTabs();
+        renderEditorBookList();
+      } else {
+        editorEl.classList.add('hidden');
+        previewEl.classList.remove('hidden');
+        tabPreview.className = 'neo-btn neo-btn-accent px-2.5 py-1.5 text-xs sm:text-sm';
+        tabPreview.style.backgroundColor = '';
+        tabPreview.style.color = '';
+        tabEditor.className = 'neo-btn px-2.5 py-1.5 text-xs sm:text-sm';
+        tabEditor.style.backgroundColor = 'var(--bg-surface)';
+        tabEditor.style.color = 'var(--ink-main)';
+        renderPublicPreview();
+      }
+    }
+
+    function switchDashboardSubtab(tabKey) {
+      activeDashSubtab = tabKey;
+      var keys = ['general', 'slider', 'books'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var btn = document.getElementById('dashSubBtn-' + k);
+        var panel = document.getElementById('dashPanel-' + k);
+        if (k === tabKey) {
+          btn.className = 'neo-btn neo-btn-accent py-2.5 px-2 sm:px-4 text-xs sm:text-sm text-center';
+          btn.style.backgroundColor = '';
+          btn.style.color = '';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'neo-btn py-2.5 px-2 sm:px-4 text-xs sm:text-sm text-center';
+          btn.style.backgroundColor = 'var(--bg-surface)';
+          btn.style.color = 'var(--ink-main)';
+          panel.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateBookCountsUI() {
+      document.getElementById('subtabBookCount').textContent = state.books.length;
+      document.getElementById('editorBookCount').textContent = state.books.length;
+    }
+
+    /* ==========================================================================
+       2. DASHBOARD SUB-TAB A: HERO TEXTS & SHELVES MANAGER
+       ========================================================================== */
+    function updateHeroTexts() {
+      state.heroTitle = document.getElementById('heroTitleInput').value;
+      state.heroSubtext = document.getElementById('heroSubtextInput').value;
+      saveState();
+    }
+
+    function handleAddShelf(e) {
+      e.preventDefault();
+      var authorInput = document.getElementById('newShelfAuthorInput');
+      var taglineInput = document.getElementById('newShelfTaglineInput');
+      var authorName = authorInput.value.trim();
+      var tagline = taglineInput.value.trim() || 'Koleksi Pilihan Kurator';
+      if (!authorName) return;
+
+      var exists = state.shelves.some(function (s) {
+        return s.author.toLowerCase() === authorName.toLowerCase();
+      });
+      if (exists) {
+        showToast('Rak penulis "' + authorName + '" sudah ada!');
+        return;
+      }
+
+      state.shelves.push({
+        id: 'shelf-' + Date.now(),
+        author: authorName,
+        tagline: tagline
+      });
+      saveState();
+      authorInput.value = '';
+      taglineInput.value = '';
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+      showToast('Rak penulis "' + authorName + '" berhasil ditambahkan!');
+    }
+
+    function renderShelvesManagerList() {
+      var container = document.getElementById('shelvesManagerList');
+      container.innerHTML = state.shelves
+        .map(function (shelf, idx) {
+          var count = state.books.filter(function (b) {
+            return b.author === shelf.author;
+          }).length;
+          var code = String(idx + 1).padStart(2, '0');
+          return (
+            '<div style="background-color: var(--bg-page); border-color: var(--border-main);" class="border-2 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+            '<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+            '<div>' +
+            '<span class="font-monoSpec text-[10px] font-bold uppercase block mb-0.5" style="color: var(--ink-muted);">Rak ' + code + ' • Nama Penulis (' + count + ' Buku)</span>' +
+            '<input type="text" value="' + escapeHTML(shelf.author) + '" onchange="updateShelfField(\'' + escapeHTML(shelf.id) + '\', \'author\', this.value)" class="neo-input font-grotesk font-bold py-1.5 px-2.5 text-xs sm:text-sm" />' +
+            '</div>' +
+            '<div>' +
+            '<span class="font-monoSpec text-[10px] font-bold uppercase block mb-0.5" style="color: var(--ink-muted);">Tagline Rak</span>' +
+            '<input type="text" value="' + escapeHTML(shelf.tagline) + '" onchange="updateShelfField(\'' + escapeHTML(shelf.id) + '\', \'tagline\', this.value)" class="neo-input py-1.5 px-2.5 text-xs sm:text-sm" />' +
+            '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">' +
+            '<button type="button" onclick="moveShelfOrder(' + idx + ', -1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↑</button>' +
+            '<button type="button" onclick="moveShelfOrder(' + idx + ', 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↓</button>' +
+            '<button type="button" onclick="deleteShelf(\'' + escapeHTML(shelf.id) + '\')" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs" title="Hapus rak">🗑</button>' +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    function updateShelfField(shelfId, field, value) {
+      var shelf = state.shelves.find(function (s) {
+        return s.id === shelfId;
+      });
+      if (!shelf) return;
+      var trimmed = value.trim();
+      if (!trimmed) return;
+
+      if (field === 'author' && shelf.author !== trimmed) {
+        var oldName = shelf.author;
+        shelf.author = trimmed;
+        state.books.forEach(function (b) {
+          if (b.author === oldName) b.author = trimmed;
+        });
+      } else {
+        shelf[field] = trimmed;
+      }
+      saveState();
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+      showToast('Rak penulis diperbarui!');
+    }
+
+    function moveShelfOrder(idx, dir) {
+      var target = idx + dir;
+      if (target < 0 || target >= state.shelves.length) return;
+      var tmp = state.shelves[idx];
+      state.shelves[idx] = state.shelves[target];
+      state.shelves[target] = tmp;
+      saveState();
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+    }
+
+    function deleteShelf(shelfId) {
+      if (state.shelves.length <= 1) {
+        showToast('Minimal harus ada 1 rak penulis.');
+        return;
+      }
+      var shelf = state.shelves.find(function (s) {
+        return s.id === shelfId;
+      });
+      state.shelves = state.shelves.filter(function (s) {
+        return s.id !== shelfId;
+      });
+      if (shelf) {
+        state.books = state.books.filter(function (b) {
+          return b.author !== shelf.author;
+        });
+      }
+      saveState();
+      updateBookCountsUI();
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+      showToast('Rak penulis berhasil dihapus.');
+    }
+
+    /* ==========================================================================
+       3. DASHBOARD SUB-TAB B: AUTO-SLIDER MANAGER
+       ========================================================================== */
+    function toggleAutoSliderEnabled() {
+      state.sliderEnabled = !state.sliderEnabled;
+      saveState();
+      renderSlidesManagerList();
+      showToast(state.sliderEnabled ? 'Auto-slider diaktifkan.' : 'Auto-slider disembunyikan.');
+    }
+
+    function renderSlidesManagerList() {
+      var toggleBtn = document.getElementById('toggleSliderVisibilityBtn');
+      if (state.sliderEnabled) {
+        toggleBtn.textContent = '✓ Auto-Slider Aktif';
+        toggleBtn.className = 'neo-btn neo-btn-accent px-3 py-2 text-xs';
+        toggleBtn.style.backgroundColor = '';
+        toggleBtn.style.color = '';
+      } else {
+        toggleBtn.textContent = '✕ Auto-Slider Nonaktif';
+        toggleBtn.className = 'neo-btn px-3 py-2 text-xs';
+        toggleBtn.style.backgroundColor = 'var(--bg-subtle)';
+        toggleBtn.style.color = 'var(--ink-main)';
+      }
+
+      var container = document.getElementById('slidesManagerList');
+      if (!state.slides.length) {
+        container.innerHTML =
+          '<div class="p-6 text-center border-2 border-dashed" style="border-color: var(--border-main); color: var(--ink-muted);">Belum ada slide produk pilihan. Klik <strong>+ Tambah Slide Baru</strong>.</div>';
+        return;
+      }
+
+      container.innerHTML = state.slides
+        .map(function (slide, idx) {
+          var badgeColor =
+            slide.style === 'orange'
+              ? '#FF5722'
+              : slide.style === 'dark'
+              ? '#141414'
+              : '#FFD23F';
+          var badgeInk = slide.style === 'yellow' ? '#111111' : '#FFFFFF';
+
+          return (
+            '<div style="background-color: var(--bg-page); border-color: var(--border-main);" class="border-2 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex flex-wrap items-center gap-1.5 mb-1">' +
+            '<span style="background-color: ' + badgeColor + '; color: ' + badgeInk + '; border-color: var(--border-main);" class="px-2 py-0.5 border font-monoSpec text-[10px] font-bold">SLIDE #' + (idx + 1) + '</span>' +
+            '<span class="font-monoSpec text-[10px] font-bold uppercase" style="color: var(--ink-muted);">' + escapeHTML(slide.badge) + '</span>' +
+            '</div>' +
+            '<h3 class="font-grotesk font-bold text-sm sm:text-base truncate">' + escapeHTML(slide.headline) + '</h3>' +
+            '<p style="color: var(--ink-muted);" class="text-xs line-clamp-1 mt-0.5">' + escapeHTML(slide.description) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">' +
+            '<button type="button" onclick="moveSlideOrder(' + idx + ', -1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↑</button>' +
+            '<button type="button" onclick="moveSlideOrder(' + idx + ', 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↓</button>' +
+            '<button type="button" onclick="openSlideFormModal(\'' + escapeHTML(slide.id) + '\')" class="neo-btn neo-btn-accent px-3 py-1.5 text-xs">✎ Edit</button>' +
+            '<button type="button" onclick="deleteSlide(\'' + escapeHTML(slide.id) + '\')" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">🗑</button>' +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    function moveSlideOrder(idx, dir) {
+      var target = idx + dir;
+      if (target < 0 || target >= state.slides.length) return;
+      var tmp = state.slides[idx];
+      state.slides[idx] = state.slides[target];
+      state.slides[target] = tmp;
+      saveState();
+      renderSlidesManagerList();
+    }
+
+    function deleteSlide(slideId) {
+      state.slides = state.slides.filter(function (s) {
+        return s.id !== slideId;
+      });
+      saveState();
+      renderSlidesManagerList();
+      showToast('Slide berhasil dihapus.');
+    }
+
+    function openSlideFormModal(slideId) {
+      var titleEl = document.getElementById('slideFormModalTitle');
+      if (slideId) {
+        var slide = state.slides.find(function (s) {
+          return s.id === slideId;
+        });
+        if (!slide) return;
+        titleEl.textContent = 'Edit Slide Pilihan Poptusias';
+        document.getElementById('fieldSlideId').value = slide.id;
+        document.getElementById('fieldSlideBadge').value = slide.badge || '';
+        document.getElementById('fieldSlideStyle').value = slide.style || 'orange';
+        document.getElementById('fieldSlideHeadline').value = slide.headline || '';
+        document.getElementById('fieldSlideDesc').value = slide.description || '';
+        document.getElementById('fieldSlidePill').value = slide.pillText || 'Pilihan Kurator';
+        document.getElementById('fieldSlideCtaLabel').value = slide.ctaLabel || 'Lihat Pilihan ↗';
+        document.getElementById('fieldSlideUrl').value = slide.productUrl || '';
+        document.getElementById('fieldSlideImageUrl').value = slide.imageUrl || '';
+      } else {
+        titleEl.textContent = 'Tambah Slide Pilihan Baru';
+        document.getElementById('fieldSlideId').value = '';
+        document.getElementById('fieldSlideBadge').value = 'PILIHAN POPTUSIAS • KOLEKSI';
+        document.getElementById('fieldSlideStyle').value = 'orange';
+        document.getElementById('fieldSlideHeadline').value = '';
+        document.getElementById('fieldSlideDesc').value = '';
+        document.getElementById('fieldSlidePill').value = 'Periplus • Edisi Kolektor';
+        document.getElementById('fieldSlideCtaLabel').value = 'Lihat Pilihan ↗';
+        document.getElementById('fieldSlideUrl').value = 'https://poptusias.carrd.co';
+        document.getElementById('fieldSlideImageUrl').value = '';
+      }
+      document.getElementById('slideFormModal').classList.remove('hidden');
+    }
+
+    function closeSlideFormModal() {
+      document.getElementById('slideFormModal').classList.add('hidden');
+    }
+
+    function saveSlideFromForm(e) {
+      e.preventDefault();
+      var id = document.getElementById('fieldSlideId').value;
+      var payload = {
+        id: id || 'slide-' + Date.now(),
+        badge: document.getElementById('fieldSlideBadge').value.trim(),
+        style: document.getElementById('fieldSlideStyle').value,
+        headline: document.getElementById('fieldSlideHeadline').value.trim(),
+        description: document.getElementById('fieldSlideDesc').value.trim(),
+        pillText: document.getElementById('fieldSlidePill').value.trim() || 'Pilihan Kurator',
+        ctaLabel: document.getElementById('fieldSlideCtaLabel').value.trim() || 'Lihat Pilihan ↗',
+        productUrl: document.getElementById('fieldSlideUrl').value.trim(),
+        imageUrl: document.getElementById('fieldSlideImageUrl').value.trim(),
+        artVariant: 'atlas'
+      };
+
+      if (id) {
+        var idx = state.slides.findIndex(function (s) {
+          return s.id === id;
+        });
+        if (idx !== -1) {
+          payload.artVariant = state.slides[idx].artVariant || 'atlas';
+          state.slides[idx] = payload;
+        }
+        showToast('Slide diperbarui!');
+      } else {
+        state.slides.push(payload);
+        showToast('Slide baru ditambahkan!');
+      }
+
+      saveState();
+      renderSlidesManagerList();
+      closeSlideFormModal();
+    }
+
+    /* ==========================================================================
+       4. EDITORIAL SVG COVER ART & SHOWCASE ILLUSTRATIONS
+       ========================================================================== */
+    function getBookEmblemConfig(book) {
+      var customById = {
+        'tolkien-silmarillion': { bg: '#141412', fg: '#F7F6F1', accent: '#FFD23F', motif: 'silmaril' },
+        'tolkien-hurin': { bg: '#1E1A18', fg: '#F7F6F1', accent: '#E07A5F', motif: 'helm' },
+        'tolkien-beren': { bg: '#131B23', fg: '#F7F6F1', accent: '#FFD23F', motif: 'twinrings' },
+        'tolkien-gondolin': { bg: '#16181C', fg: '#F7F6F1', accent: '#FFD23F', motif: 'tower' },
+        'tolkien-hobbit': { bg: '#F4F1E8', fg: '#111111', accent: '#D49A1A', motif: 'mountain' },
+        'tolkien-lotr-box': { bg: '#111111', fg: '#F7F6F1', accent: '#FFD23F', motif: 'ring' },
+        'tolkien-unfinished': { bg: '#1C1A17', fg: '#F7F6F1', accent: '#FFD23F', motif: 'star' },
+        'tolkien-numenor': { bg: '#0E1C26', fg: '#F7F6F1', accent: '#FFD23F', motif: 'tower' },
+        'grrm-agot': { bg: '#101820', fg: '#FFFFFF', accent: '#6EC1E4', motif: 'wolf' },
+        'grrm-acok': { bg: '#18140E', fg: '#FFFFFF', accent: '#FFD23F', motif: 'crown' },
+        'grrm-asos': { bg: '#2A0E12', fg: '#FFFFFF', accent: '#FF6B6B', motif: 'swords' },
+        'grrm-affc': { bg: '#121316', fg: '#FFFFFF', accent: '#F4A261', motif: 'crow' },
+        'grrm-adwd': { bg: '#1A110E', fg: '#FFFFFF', accent: '#E63946', motif: 'dragon' },
+        'grrm-fire-blood': { bg: '#3B0D11', fg: '#FFFFFF', accent: '#FFD23F', motif: 'dragon' },
+        'grrm-knight': { bg: '#1F1B16', fg: '#F7F6F1', accent: '#FFD23F', motif: 'shield' },
+        'grrm-bundle': { bg: '#121212', fg: '#FFFFFF', accent: '#E63946', motif: 'bundle' },
+        'lewis-narnia-set': { bg: '#181D24', fg: '#F7F6F1', accent: '#FFD23F', motif: 'lion' },
+        'lewis-wardrobe': { bg: '#F4F1E8', fg: '#111111', accent: '#C88A1E', motif: 'wardrobe' },
+        'lewis-silent-planet': { bg: '#0E1525', fg: '#F7F6F1', accent: '#FFD23F', motif: 'planet' },
+        'rowling-hp1': { bg: '#2C1215', fg: '#F7F6F1', accent: '#FFD23F', motif: 'stone' },
+        'rowling-hp2': { bg: '#12221A', fg: '#F7F6F1', accent: '#FFD23F', motif: 'serpent' },
+        'rowling-hp3': { bg: '#121926', fg: '#F7F6F1', accent: '#90E0EF', motif: 'moon' },
+        'rowling-hp4': { bg: '#24140E', fg: '#F7F6F1', accent: '#FFD23F', motif: 'goblet' },
+        'rowling-hp5': { bg: '#171C2E', fg: '#F7F6F1', accent: '#FFD23F', motif: 'star' },
+        'rowling-hp6': { bg: '#1A1A1A', fg: '#F7F6F1', accent: '#FFD23F', motif: 'shield' },
+        'rowling-hp7': { bg: '#121214', fg: '#F7F6F1', accent: '#FFD23F', motif: 'hallows' }
+      };
+      if (customById[book.id]) return customById[book.id];
+
+      var fallbackByAuthor = {
+        'J.R.R. Tolkien': { bg: '#161614', fg: '#F7F6F1', accent: '#FFD23F', motif: 'ring' },
+        'George R.R. Martin': { bg: '#121212', fg: '#FFFFFF', accent: '#E63946', motif: 'crown' },
+        'C.S. Lewis': { bg: '#1B1F24', fg: '#F7F6F1', accent: '#FFD23F', motif: 'wardrobe' },
+        'J.K. Rowling': { bg: '#141418', fg: '#F7F6F1', accent: '#FFD23F', motif: 'hallows' }
+      };
+      return fallbackByAuthor[book.author] || { bg: '#181412', fg: '#F7F6F1', accent: '#FF5722', motif: 'planet' };
+    }
+
+    function buildEditorialCoverSVG(book) {
+      var p = getBookEmblemConfig(book);
+      var safeTitle = escapeHTML(book.title).toUpperCase();
+      var safeAuthor = escapeHTML(book.author).toUpperCase();
+
+      var words = safeTitle.split(' ');
+      var lines = [];
+      var currentLine = '';
+      for (var i = 0; i < words.length; i++) {
+        var word = words[i];
+        if ((currentLine + ' ' + word).trim().length <= 15) {
+          currentLine = (currentLine + ' ' + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      var displayLines = lines.slice(0, 4);
+
+      var motifs = {
+        silmaril: '<polygon points="150,210 182,255 150,300 118,255" fill="none" stroke="' + p.accent + '" stroke-width="4"/><circle cx="150" cy="255" r="14" fill="' + p.accent + '"/>',
+        helm: '<path d="M118 232 Q150 202 182 232 L176 292 L150 278 L124 292 Z" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/><line x1="150" y1="216" x2="150" y2="278" stroke="' + p.fg + '" stroke-width="2.5"/>',
+        twinrings: '<circle cx="136" cy="255" r="28" fill="none" stroke="' + p.accent + '" stroke-width="4"/><circle cx="164" cy="255" r="28" fill="none" stroke="' + p.fg + '" stroke-width="3"/>',
+        tower: '<polygon points="150,206 168,295 132,295" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/><line x1="120" y1="295" x2="180" y2="295" stroke="' + p.fg + '" stroke-width="3"/>',
+        mountain: '<polygon points="150,208 202,292 98,292" fill="none" stroke="' + p.fg + '" stroke-width="3.5"/><circle cx="150" cy="264" r="18" fill="' + p.accent + '" stroke="' + p.fg + '" stroke-width="2"/>',
+        ring: '<circle cx="150" cy="255" r="44" fill="none" stroke="' + p.accent + '" stroke-width="6"/><circle cx="150" cy="255" r="32" fill="none" stroke="' + p.fg + '" stroke-width="1.5" stroke-dasharray="4 4"/>',
+        star: '<polygon points="150,208 161,242 196,242 168,263 178,296 150,276 122,296 132,263 104,242 139,242" fill="none" stroke="' + p.accent + '" stroke-width="3"/>',
+        wolf: '<polygon points="116,225 130,252 150,238 170,252 184,225 176,288 150,300 124,288" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/>',
+        crown: '<polygon points="104,282 112,232 132,254 150,222 168,254 188,232 196,282" fill="none" stroke="' + p.accent + '" stroke-width="4"/><line x1="104" y1="294" x2="196" y2="294" stroke="' + p.fg + '" stroke-width="3"/>',
+        swords: '<line x1="115" y1="215" x2="185" y2="295" stroke="' + p.accent + '" stroke-width="4"/><line x1="185" y1="215" x2="115" y2="295" stroke="' + p.fg + '" stroke-width="4"/>',
+        crow: '<path d="M110 262 Q135 224 150 248 Q165 224 190 262" fill="none" stroke="' + p.accent + '" stroke-width="4"/><circle cx="150" cy="272" r="10" fill="' + p.fg + '"/>',
+        dragon: '<circle cx="150" cy="255" r="42" fill="none" stroke="' + p.accent + '" stroke-width="4"/><path d="M130 272 Q150 218 170 272" fill="none" stroke="' + p.fg + '" stroke-width="3.5"/>',
+        shield: '<path d="M116 218 L184 218 L184 260 C184 282 150 298 150 298 C150 298 116 282 116 260 Z" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/>',
+        bundle: '<rect x="108" y="220" width="14" height="72" fill="' + p.accent + '"/><rect x="126" y="220" width="14" height="72" fill="' + p.fg + '"/><rect x="144" y="220" width="14" height="72" fill="' + p.accent + '"/><rect x="162" y="220" width="14" height="72" fill="' + p.fg + '"/><rect x="180" y="220" width="14" height="72" fill="' + p.accent + '"/>',
+        lion: '<circle cx="150" cy="255" r="38" fill="none" stroke="' + p.accent + '" stroke-width="4" stroke-dasharray="8 4"/><circle cx="150" cy="255" r="22" fill="none" stroke="' + p.fg + '" stroke-width="2.5"/>',
+        wardrobe: '<rect x="114" y="212" width="72" height="86" fill="none" stroke="' + p.accent + '" stroke-width="4"/><line x1="150" y1="212" x2="150" y2="298" stroke="' + p.fg + '" stroke-width="2.5"/><circle cx="141" cy="255" r="3" fill="' + p.accent + '"/><circle cx="159" cy="255" r="3" fill="' + p.accent + '"/>',
+        planet: '<circle cx="150" cy="255" r="30" fill="none" stroke="' + p.accent + '" stroke-width="4"/><ellipse cx="150" cy="255" rx="54" ry="14" fill="none" stroke="' + p.fg + '" stroke-width="2.5" transform="rotate(-18 150 255)"/>',
+        stone: '<polygon points="150,212 184,255 150,298 116,255" fill="none" stroke="' + p.accent + '" stroke-width="4"/>',
+        serpent: '<path d="M126 226 C174 226, 126 255, 174 255 C126 255, 174 288, 126 288" fill="none" stroke="' + p.accent + '" stroke-width="4"/>',
+        moon: '<path d="M162 218 A38 38 0 1 0 162 292 A28 28 0 1 1 162 218 Z" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/>',
+        goblet: '<path d="M122 218 L178 218 L166 258 L134 258 Z" fill="none" stroke="' + p.accent + '" stroke-width="3.5"/><line x1="150" y1="258" x2="150" y2="292" stroke="' + p.fg + '" stroke-width="3.5"/><line x1="128" y1="292" x2="172" y2="292" stroke="' + p.fg + '" stroke-width="3.5"/>',
+        hallows: '<polygon points="150,208 196,290 104,290" fill="none" stroke="' + p.accent + '" stroke-width="4"/><circle cx="150" cy="262" r="26" fill="none" stroke="' + p.fg + '" stroke-width="2.5"/><line x1="150" y1="208" x2="150" y2="290" stroke="' + p.accent + '" stroke-width="3"/>'
+      };
+
+      var titleSVG = displayLines
+        .map(function (line, idx) {
+          return (
+            '<text x="152" y="' +
+            (78 + idx * 24) +
+            '" text-anchor="middle" fill="' +
+            p.fg +
+            '" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19.5" letter-spacing="0.8">' +
+            line +
+            '</text>'
+          );
+        })
+        .join('');
+
+      return (
+        '<svg viewBox="0 0 300 425" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
+        '<rect width="300" height="425" fill="' + p.bg + '"/>' +
+        '<rect x="18" y="14" width="268" height="397" fill="none" stroke="' + p.fg + '" stroke-width="2" stroke-opacity="0.35"/>' +
+        '<rect x="25" y="21" width="254" height="383" fill="none" stroke="' + p.accent + '" stroke-width="1.5" stroke-opacity="0.72"/>' +
+        titleSVG +
+        '<line x1="72" y1="' + (82 + displayLines.length * 24) + '" x2="232" y2="' + (82 + displayLines.length * 24) + '" stroke="' + p.accent + '" stroke-width="2"/>' +
+        (motifs[p.motif] || motifs.ring) +
+        '<text x="152" y="366" text-anchor="middle" fill="' + p.accent + '" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" letter-spacing="1.4">' +
+        safeAuthor +
+        '</text>' +
+        '</svg>'
+      );
+    }
+
+    function renderBookVisualMarkup(book) {
+      var svgFallback = buildEditorialCoverSVG(book);
+      if (book.coverUrl && book.coverUrl.trim() !== '') {
+        return (
+          '<img src="' +
+          escapeHTML(book.coverUrl.trim()) +
+          '" alt="' +
+          escapeHTML(book.title) +
+          '" class="w-full h-full object-cover block" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+          '<div style="display:none;" class="book-3d-mockup"><div class="book-3d-board"><div class="book-3d-crease"></div>' +
+          svgFallback +
+          '</div><div class="book-3d-page-edge"></div></div>'
+        );
+      }
+
+      return (
+        '<div class="book-3d-mockup">' +
+        '<div class="book-3d-board">' +
+        '<div class="book-3d-crease"></div>' +
+        svgFallback +
+        '</div>' +
+        '<div class="book-3d-page-edge"></div>' +
+        '</div>'
+      );
+    }
+
+    function buildShowcaseSlideSVG(slide) {
+      var v = slide.artVariant || 'atlas';
+      if (v === 'tapestry') {
+        return (
+          '<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
+          '<rect width="320" height="240" fill="#181614"/>' +
+          '<rect x="18" y="18" width="284" height="204" fill="none" stroke="#FFD23F" stroke-width="2"/>' +
+          '<path d="M55 60 Q110 42 145 78 T235 66 L252 178 Q195 194 148 166 T62 174 Z" fill="#2A241E" stroke="#F7F6F1" stroke-width="2.5"/>' +
+          '<circle cx="160" cy="120" r="32" fill="none" stroke="#FF5722" stroke-width="3" stroke-dasharray="6 4"/>' +
+          '<polygon points="160,96 166,114 184,120 166,126 160,144 154,126 136,120 154,114" fill="#FFD23F"/>' +
+          '<text x="160" y="206" text-anchor="middle" fill="#FFD23F" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" letter-spacing="2">WESTEROS &amp; ESSOS</text>' +
+          '</svg>'
+        );
+      }
+      if (v === 'journal') {
+        return (
+          '<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
+          '<rect width="320" height="240" fill="#F7F6F1"/>' +
+          '<rect x="92" y="28" width="136" height="184" fill="#111111" stroke="#111111" stroke-width="3"/>' +
+          '<rect x="108" y="42" width="104" height="156" fill="none" stroke="#FFD23F" stroke-width="2"/>' +
+          '<rect x="196" y="18" width="14" height="72" fill="#FF5722" stroke="#111111" stroke-width="2"/>' +
+          '<circle cx="160" cy="116" r="24" fill="none" stroke="#FFD23F" stroke-width="3"/>' +
+          '<text x="160" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12">POPTUSIAS ARCHIVE</text>' +
+          '</svg>'
+        );
+      }
+      return (
+        '<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
+        '<rect width="320" height="240" fill="#EFECE4"/>' +
+        '<polygon points="64,184 118,86 164,152 204,96 258,184" fill="#FFD23F" stroke="#111111" stroke-width="3"/>' +
+        '<circle cx="224" cy="64" r="22" fill="#FF5722" stroke="#111111" stroke-width="3"/>' +
+        '<line x1="42" y1="184" x2="278" y2="184" stroke="#111111" stroke-width="3"/>' +
+        '<text x="160" y="212" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" letter-spacing="1.5">MIDDLE-EARTH COLLECTION</text>' +
+        '</svg>'
+      );
+    }
+
+    function renderShowcaseVisualHTML(slide) {
+      var fallback = buildShowcaseSlideSVG(slide);
+      if (slide.imageUrl && slide.imageUrl.trim() !== '') {
+        return (
+          '<img src="' +
+          escapeHTML(slide.imageUrl.trim()) +
+          '" alt="' +
+          escapeHTML(slide.headline) +
+          '" class="w-full h-full object-cover block" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+          '<div style="display:none;" class="w-full h-full">' +
+          fallback +
+          '</div>'
+        );
+      }
+      return fallback;
+    }
+
+    /* ==========================================================================
+       5. DASHBOARD SUB-TAB C: KATALOG BUKU CRUD
+       ========================================================================== */
+    function renderEditorAuthorTabs() {
+      var container = document.getElementById('editorAuthorTabs');
+      var tabs = [{ id: 'ALL', label: 'Semua (' + state.books.length + ')' }].concat(
+        state.shelves.map(function (s) {
+          var count = state.books.filter(function (b) {
+            return b.author === s.author;
+          }).length;
+          return { id: s.author, label: s.author + ' (' + count + ')' };
+        })
+      );
+
+      container.innerHTML = tabs
+        .map(function (t) {
+          var isActive = editorAuthorFilter === t.id;
+          return (
+            '<button type="button" onclick="setEditorAuthorFilter(\'' +
+            escapeHTML(t.id) +
+            '\')" style="background-color: ' +
+            (isActive ? 'var(--accent-bg)' : 'var(--bg-surface)') +
+            '; color: ' +
+            (isActive ? 'var(--accent-fg)' : 'var(--ink-main)') +
+            ';" class="neo-btn px-3 py-1.5 text-xs whitespace-nowrap">' +
+            escapeHTML(t.label) +
+            '</button>'
+          );
+        })
+        .join('');
+    }
+
+    function setEditorAuthorFilter(authorName) {
+      editorAuthorFilter = authorName;
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+    }
+
+    function renderEditorBookList() {
+      var q = (document.getElementById('editorSearchInput').value || '').toLowerCase().trim();
+      var filtered = state.books.filter(function (book) {
+        var sub = formatBookSubtext(book).toLowerCase();
+        var matchShelf = editorAuthorFilter === 'ALL' || book.author === editorAuthorFilter;
+        var matchQ =
+          !q ||
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          sub.includes(q);
+        return matchShelf && matchQ;
+      });
+
+      var listEl = document.getElementById('editorBookList');
+      if (!filtered.length) {
+        listEl.innerHTML =
+          '<div class="p-6 text-center border-2 border-dashed" style="border-color: var(--border-main); color: var(--ink-muted);">Belum ada buku pada rak atau pencarian ini. Klik <strong>+ Tambah Buku Baru</strong>.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(function (book) {
+          var realIndex = state.books.findIndex(function (b) {
+            return b.id === book.id;
+          });
+          var hasLink = Boolean(
+            (book.primaryUrl && book.primaryUrl.trim()) ||
+              (book.shopeeUrl && book.shopeeUrl.trim()) ||
+              (book.tokopediaUrl && book.tokopediaUrl.trim())
+          );
+
+          var thumb =
+            book.coverUrl && book.coverUrl.trim() !== ''
+              ? '<img src="' +
+                escapeHTML(book.coverUrl) +
+                '" alt="' +
+                escapeHTML(book.title) +
+                '" class="w-full h-full object-cover" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+                '<div style="display:none;" class="w-full h-full">' +
+                buildEditorialCoverSVG(book) +
+                '</div>'
+              : buildEditorialCoverSVG(book);
+
+          return (
+            '<div class="neo-box-sm p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--bg-page);">' +
+            '<div class="flex items-start gap-3 min-w-0">' +
+            '<div class="w-12 sm:w-14 aspect-[2/2.85] border-2 shrink-0 overflow-hidden" style="border-color: var(--border-main); background-color: var(--bg-studio);">' +
+            thumb +
+            '</div>' +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex flex-wrap items-center gap-1.5 mb-1">' +
+            '<span style="background-color: var(--bg-subtle); border-color: var(--border-main);" class="px-1.5 py-0.5 border font-monoSpec text-[10px] font-bold">' +
+            escapeHTML(book.author) +
+            '</span>' +
+            '<span style="background-color: ' +
+            (hasLink ? 'var(--accent-bg)' : 'var(--bg-surface)') +
+            '; color: ' +
+            (hasLink ? 'var(--accent-fg)' : 'var(--ink-muted)') +
+            '; border-color: var(--border-main);" class="px-1.5 py-0.5 border font-monoSpec text-[10px] font-bold">' +
+            (hasLink ? '✓ Link Aktif' : '• Belum Ada Link') +
+            '</span>' +
+            (book.price
+              ? '<span style="border-color: var(--border-main); color: var(--ink-muted);" class="px-1.5 py-0.5 border font-monoSpec text-[10px]">Modal: ' +
+                escapeHTML(book.price) +
+                '</span>'
+              : '') +
+            '</div>' +
+            '<h3 class="font-grotesk font-bold text-sm sm:text-base leading-snug truncate">' +
+            escapeHTML(book.title) +
+            '</h3>' +
+            '<p style="color: var(--ink-muted);" class="text-xs truncate">' +
+            escapeHTML(formatBookSubtext(book)) +
+            '</p>' +
+            '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">' +
+            '<button type="button" onclick="moveBookOrder(' + realIndex + ', -1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↑</button>' +
+            '<button type="button" onclick="moveBookOrder(' + realIndex + ', 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">↓</button>' +
+            '<button type="button" onclick="openBookFormModal(\'' + escapeHTML(book.id) + '\')" class="neo-btn neo-btn-accent px-3 py-1.5 text-xs">✎ Edit</button>' +
+            '<button type="button" onclick="deleteBook(\'' + escapeHTML(book.id) + '\')" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs">🗑</button>' +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    function moveBookOrder(idx, dir) {
+      var target = idx + dir;
+      if (target < 0 || target >= state.books.length) return;
+      var tmp = state.books[idx];
+      state.books[idx] = state.books[target];
+      state.books[target] = tmp;
+      saveState();
+      renderEditorBookList();
+    }
+
+    function deleteBook(bookId) {
+      state.books = state.books.filter(function (b) {
+        return b.id !== bookId;
+      });
+      saveState();
+      updateBookCountsUI();
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+      showToast('Buku berhasil dihapus.');
+    }
+
+    function populateBookAuthorDropdown(selectedAuthor) {
+      var sel = document.getElementById('fieldShelfAuthor');
+      sel.innerHTML = state.shelves
+        .map(function (s) {
+          var isSel = s.author === selectedAuthor ? ' selected' : '';
+          return '<option value="' + escapeHTML(s.author) + '"' + isSel + '>' + escapeHTML(s.author) + '</option>';
+        })
+        .join('');
+    }
+
+    function openBookFormModal(bookId) {
+      var titleEl = document.getElementById('bookFormModalTitle');
+      if (bookId) {
+        var book = state.books.find(function (b) {
+          return b.id === bookId;
+        });
+        if (!book) return;
+        titleEl.textContent = 'Edit Buku & Link Afiliasi';
+        document.getElementById('fieldBookId').value = book.id;
+        document.getElementById('fieldTitle').value = book.title;
+        populateBookAuthorDropdown(book.author);
+        document.getElementById('fieldPrice').value = book.price || '';
+        document.getElementById('fieldLanguage').value = book.language || 'Bhs. Inggris';
+        document.getElementById('fieldStoreName').value = book.storeName || 'Periplus';
+        document.getElementById('fieldPrimaryUrl').value = book.primaryUrl || '';
+        document.getElementById('fieldShopeeUrl').value = book.shopeeUrl || '';
+        document.getElementById('fieldTokopediaUrl').value = book.tokopediaUrl || '';
+        document.getElementById('fieldCoverUrl').value = book.coverUrl || '';
+        document.getElementById('fieldNote').value = book.note || '';
+      } else {
+        titleEl.textContent = 'Tambah Buku Afiliasi Baru';
+        document.getElementById('fieldBookId').value = '';
+        document.getElementById('fieldTitle').value = '';
+        var defaultAuthor =
+          editorAuthorFilter !== 'ALL'
+            ? editorAuthorFilter
+            : state.shelves[0]
+            ? state.shelves[0].author
+            : 'J.R.R. Tolkien';
+        populateBookAuthorDropdown(defaultAuthor);
+        document.getElementById('fieldPrice').value = '';
+        document.getElementById('fieldLanguage').value = 'Bhs. Inggris';
+        document.getElementById('fieldStoreName').value = 'Periplus';
+        document.getElementById('fieldPrimaryUrl').value = '';
+        document.getElementById('fieldShopeeUrl').value = '';
+        document.getElementById('fieldTokopediaUrl').value = '';
+        document.getElementById('fieldCoverUrl').value = '';
+        document.getElementById('fieldNote').value = '';
+      }
+      updateFormCoverPreview();
+      document.getElementById('bookFormModal').classList.remove('hidden');
+    }
+
+    function closeBookFormModal() {
+      document.getElementById('bookFormModal').classList.add('hidden');
+    }
+
+    function updateFormCoverPreview() {
+      var mockBook = {
+        id: document.getElementById('fieldBookId').value || 'new-book',
+        title: document.getElementById('fieldTitle').value || 'Judul Novel',
+        author: document.getElementById('fieldShelfAuthor').value || 'J.R.R. Tolkien',
+        coverUrl: document.getElementById('fieldCoverUrl').value || ''
+      };
+      var svg = buildEditorialCoverSVG(mockBook);
+      document.getElementById('formCoverPreview').innerHTML =
+        mockBook.coverUrl && mockBook.coverUrl.trim() !== ''
+          ? '<img src="' +
+            escapeHTML(mockBook.coverUrl) +
+            '" alt="' +
+            escapeHTML(mockBook.title) +
+            '" class="w-full h-full object-cover" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+            '<div style="display:none;" class="w-full h-full">' +
+            svg +
+            '</div>'
+          : svg;
+    }
+
+    function saveBookFromForm(e) {
+      e.preventDefault();
+      var id = document.getElementById('fieldBookId').value;
+      var payload = {
+        id: id || 'book-' + Date.now(),
+        title: document.getElementById('fieldTitle').value.trim(),
+        author: document.getElementById('fieldShelfAuthor').value,
+        price: document.getElementById('fieldPrice').value.trim(),
+        language: document.getElementById('fieldLanguage').value.trim() || 'Bhs. Inggris',
+        storeName: document.getElementById('fieldStoreName').value.trim() || 'Periplus',
+        primaryUrl: document.getElementById('fieldPrimaryUrl').value.trim(),
+        shopeeUrl: document.getElementById('fieldShopeeUrl').value.trim(),
+        tokopediaUrl: document.getElementById('fieldTokopediaUrl').value.trim(),
+        coverUrl: document.getElementById('fieldCoverUrl').value.trim(),
+        note: document.getElementById('fieldNote').value.trim()
+      };
+
+      if (id) {
+        var idx = state.books.findIndex(function (b) {
+          return b.id === id;
+        });
+        if (idx !== -1) state.books[idx] = payload;
+        showToast('Perubahan buku tersimpan!');
+      } else {
+        state.books.unshift(payload);
+        showToast('Buku baru ditambahkan ke rak!');
+      }
+
+      saveState();
+      updateBookCountsUI();
+      renderShelvesManagerList();
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+      closeBookFormModal();
+    }
+
+    /* ==========================================================================
+       6. IMPORT INDEX.HTML / JSON & RESET DATA
+       ========================================================================== */
+    function handleImportFile(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var content = e.target.result;
+        try {
+          var importedObj = null;
+
+          if (file.name.toLowerCase().indexOf('.json') !== -1) {
+            importedObj = JSON.parse(content);
+          } else {
+            var scriptMatch = content.match(/<script[^>]*id=["']poptusias-data["'][^>]*>([\s\S]*?)<\/script>/i);
+            if (scriptMatch && scriptMatch[1]) {
+              importedObj = JSON.parse(scriptMatch[1].trim());
+            }
+          }
+
+          if (importedObj && Array.isArray(importedObj.books)) {
+            state = Object.assign(cloneObj(DEFAULT_STATE), importedObj);
+            document.getElementById('heroTitleInput').value = state.heroTitle;
+            document.getElementById('heroSubtextInput').value = state.heroSubtext;
+            setActiveTheme(state.theme, false);
+            saveState();
+            updateBookCountsUI();
+            renderShelvesManagerList();
+            renderSlidesManagerList();
+            renderEditorAuthorTabs();
+            renderEditorBookList();
+            if (!document.getElementById('previewWorkspace').classList.contains('hidden')) {
+              renderPublicPreview();
+            }
+            showToast('Berhasil mengimpor ' + state.books.length + ' buku & pengaturan!');
+          } else {
+            showToast('Tag data katalog tidak ditemukan pada file tersebut.');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file impor.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openConfirmResetModal() {
+      document.getElementById('confirmResetModal').classList.remove('hidden');
+    }
+
+    function executeResetState() {
+      state = cloneObj(DEFAULT_STATE);
+      document.getElementById('heroTitleInput').value = state.heroTitle;
+      document.getElementById('heroSubtextInput').value = state.heroSubtext;
+      setActiveTheme(state.theme, false);
+      saveState();
+      updateBookCountsUI();
+      renderShelvesManagerList();
+      renderSlidesManagerList();
+      renderEditorAuthorTabs();
+      renderEditorBookList();
+      document.getElementById('confirmResetModal').classList.add('hidden');
+      showToast('Seluruh pengaturan dikembalikan ke data default.');
+    }
+
+    /* ==========================================================================
+       7. PUBLIC PREVIEW RENDERER & AUTO-SLIDING CAROUSEL
+       ========================================================================== */
+    function stopAutoSlideTimer() {
+      if (previewSlideTimer) {
+        clearInterval(previewSlideTimer);
+        previewSlideTimer = null;
+      }
+    }
+
+    function startAutoSlideTimer() {
+      stopAutoSlideTimer();
+      if (!state.sliderEnabled || state.slides.length <= 1) return;
+      previewSlideTimer = setInterval(function () {
+        if (!previewSlidePaused) {
+          goToPreviewSlide((previewSlideIdx + 1) % state.slides.length);
+        }
+      }, 4500);
+    }
+
+    function goToPreviewSlide(idx) {
+      if (!state.slides.length) return;
+      previewSlideIdx = (idx + state.slides.length) % state.slides.length;
+      var track = document.getElementById('previewFeaturedTrack');
+      if (track) {
+        track.style.transform = 'translateX(-' + previewSlideIdx * 100 + '%)';
+      }
+      var dots = document.querySelectorAll('.preview-slide-dot');
+      for (var i = 0; i < dots.length; i++) {
+        var isCurr = i === previewSlideIdx;
+        dots[i].style.backgroundColor = isCurr ? 'var(--accent-bg)' : 'var(--bg-surface)';
+        dots[i].style.width = isCurr ? '26px' : '10px';
+      }
+    }
+
+    function togglePreviewSaved(bookId, e) {
+      if (e) e.stopPropagation();
+      var idx = previewSavedIds.indexOf(bookId);
+      var book = state.books.find(function (b) {
+        return b.id === bookId;
+      });
+      if (idx === -1) {
+        previewSavedIds.push(bookId);
+        showToast('Disimpan: "' + (book ? book.title : 'Buku') + '"');
+      } else {
+        previewSavedIds.splice(idx, 1);
+        showToast('Dihapus dari daftar simpan');
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(previewSavedIds));
+      } catch (err) {}
+      renderPublicPreview();
+    }
+
+    function setPreviewAuthorFilter(authorName) {
+      previewAuthorFilter = authorName;
+      renderPublicPreview();
+    }
+
+    function setPreviewSearchQuery(val) {
+      previewSearchQuery = val;
+      renderPublicPreview();
+    }
+
+    function scrollShelfRow(trackId, dir) {
+      var track = document.getElementById(trackId);
+      if (track) {
+        track.scrollBy({ left: dir * Math.max(220, track.clientWidth * 0.85), behavior: 'smooth' });
+      }
+    }
+
+    function updateShelfProgress(trackId, progId) {
+      var track = document.getElementById(trackId);
+      var bar = document.getElementById(progId);
+      if (!track || !bar) return;
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 0) {
+        bar.style.width = '100%';
+        bar.style.transform = 'translateX(0%)';
+        return;
+      }
+      var vis = Math.max(0.2, track.clientWidth / track.scrollWidth);
+      var scr = track.scrollLeft / max;
+      var w = vis * 100;
+      bar.style.width = w + '%';
+      bar.style.transform = 'translateX(' + scr * ((100 - w) / w) * 100 + '%)';
+    }
+
+    function renderPublicPreview() {
+      stopAutoSlideTimer();
+      var mount = document.getElementById('publicPreviewMount');
+      var q = previewSearchQuery.toLowerCase().trim();
+
+      var authorPillsHTML = [{ id: 'ALL', label: 'Semua Penulis' }]
+        .concat(
+          state.shelves.map(function (s) {
+            return { id: s.author, label: s.author };
+          })
+        )
+        .map(function (pill) {
+          var isSelected = previewAuthorFilter === pill.id;
+          return (
+            '<button type="button" onclick="setPreviewAuthorFilter(\'' +
+            escapeHTML(pill.id) +
+            '\')" style="background-color: ' +
+            (isSelected ? '#FFD23F' : '#FFFFFF') +
+            '; color: #111111; border-color: #111111; box-shadow: 2px 2px 0px #111111;" class="border-2 px-3 py-1.5 font-grotesk font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-transform active:translate-y-0.5">' +
+            escapeHTML(pill.label) +
+            '</button>'
+          );
+        })
+        .join('');
+
+      var carouselHTML = '';
+      if (state.sliderEnabled && state.slides.length > 0) {
+        if (previewSlideIdx >= state.slides.length) previewSlideIdx = 0;
+
+        var slidesItemsHTML = state.slides
+          .map(function (slide) {
+            var styleCls =
+              slide.style === 'dark'
+                ? 'slide-style-dark'
+                : slide.style === 'yellow'
+                ? 'slide-style-yellow'
+                : 'slide-style-orange';
+
+            var pillBg = slide.style === 'yellow' ? '#111111' : '#FFD23F';
+            var pillInk = slide.style === 'yellow' ? '#FFD23F' : '#111111';
+            var ctaBg = slide.style === 'yellow' ? '#111111' : '#FFD23F';
+            var ctaInk = slide.style === 'yellow' ? '#FFFFFF' : '#111111';
+
+            return (
+              '<div class="featured-slide ' + styleCls + ' p-4 sm:p-6 gap-4 items-center">' +
+              '<div class="flex flex-col items-start text-left">' +
+              '<span style="background-color: ' + pillBg + '; color: ' + pillInk + '; border-color: #111111;" class="inline-block border-2 px-2.5 py-0.5 font-monoSpec text-[10px] font-bold uppercase tracking-wider mb-2.5">' +
+              escapeHTML(slide.badge) +
+              '</span>' +
+              '<h2 class="font-grotesk text-xl sm:text-2xl font-bold leading-tight mb-2">' +
+              escapeHTML(slide.headline) +
+              '</h2>' +
+              '<p class="text-xs sm:text-sm opacity-90 leading-relaxed mb-4 max-w-xl">' +
+              escapeHTML(slide.description) +
+              '</p>' +
+              '<a href="' +
+              escapeHTML(slide.productUrl || '#') +
+              '" target="_blank" rel="noopener noreferrer" style="background-color: ' +
+              ctaBg +
+              '; color: ' +
+              ctaInk +
+              '; border-color: #111111; box-shadow: 3px 3px 0px #111111;" class="inline-flex items-center gap-2 border-2 px-4 py-2 font-grotesk font-bold text-xs sm:text-sm transition-transform hover:-translate-y-0.5">' +
+              '<span>' +
+              escapeHTML(slide.ctaLabel) +
+              '</span>' +
+              '</a>' +
+              '</div>' +
+              '<div class="flex items-center justify-center">' +
+              '<div class="relative w-full max-w-[280px] p-1">' +
+              '<div class="featured-art-frame">' +
+              renderShowcaseVisualHTML(slide) +
+              '</div>' +
+              '<div class="featured-floating-pill" style="background-color: #FFD23F; color: #111111;">' +
+              escapeHTML(slide.pillText || 'Pilihan Poptusias') +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        var dotsHTML = state.slides
+          .map(function (_, i) {
+            var isCurr = i === previewSlideIdx;
+            return (
+              '<button type="button" onclick="goToPreviewSlide(' +
+              i +
+              ')" class="preview-slide-dot h-2.5 border border-[#111111] cursor-pointer transition-all" style="background-color: ' +
+              (isCurr ? 'var(--accent-bg)' : 'var(--bg-surface)') +
+              '; width: ' +
+              (isCurr ? '26px' : '10px') +
+              ';" aria-label="Slide ' +
+              (i + 1) +
+              '"></button>'
+            );
+          })
+          .join('');
+
+        carouselHTML =
+          '<section id="previewCarouselBox" onmouseenter="previewSlidePaused=true" onmouseleave="previewSlidePaused=false" class="featured-carousel-shell mb-8">' +
+          '<div id="previewFeaturedTrack" class="featured-carousel-track" style="transform: translateX(-' +
+          previewSlideIdx * 100 +
+          '%);">' +
+          slidesItemsHTML +
+          '</div>' +
+          '<div style="background-color: var(--bg-surface); border-color: var(--border-main);" class="border-t-2 px-3.5 py-2 flex items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-1.5">' +
+          dotsHTML +
+          '</div>' +
+          '<div class="flex items-center gap-1.5">' +
+          '<button type="button" onclick="goToPreviewSlide(previewSlideIdx - 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-7 h-7 flex items-center justify-center text-xs" aria-label="Slide sebelumnya">←</button>' +
+          '<button type="button" onclick="goToPreviewSlide(previewSlideIdx + 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-7 h-7 flex items-center justify-center text-xs" aria-label="Slide berikutnya">→</button>' +
+          '</div>' +
+          '</div>' +
+          '</section>';
+      }
+
+      var visibleShelves = state.shelves.filter(function (shelf) {
+        if (previewAuthorFilter !== 'ALL' && shelf.author !== previewAuthorFilter) return false;
+        if (!q) return true;
+        var shelfMatch = shelf.author.toLowerCase().includes(q) || shelf.tagline.toLowerCase().includes(q);
+        var hasMatchingBook = state.books.some(function (b) {
+          return (
+            b.author === shelf.author &&
+            (b.title.toLowerCase().includes(q) ||
+              b.author.toLowerCase().includes(q) ||
+              formatBookSubtext(b).toLowerCase().includes(q))
+          );
+        });
+        return shelfMatch || hasMatchingBook;
+      });
+
+      var shelvesHTML = visibleShelves.length
+        ? visibleShelves
+            .map(function (shelf, idx) {
+              var shelfIndexAll = state.shelves.findIndex(function (s) {
+                return s.id === shelf.id;
+              });
+              var code = String(shelfIndexAll + 1).padStart(2, '0');
+              var books = state.books.filter(function (b) {
+                if (b.author !== shelf.author) return false;
+                if (!q) return true;
+                if (shelf.author.toLowerCase().includes(q)) return true;
+                return (
+                  b.title.toLowerCase().includes(q) ||
+                  formatBookSubtext(b).toLowerCase().includes(q)
+                );
+              });
+
+              var trackId = 'prev-shelf-track-' + idx;
+              var progId = 'prev-shelf-prog-' + idx;
+
+              var trackBodyHTML = books.length
+                ? '<div id="' +
+                  trackId +
+                  '" onscroll="updateShelfProgress(\'' +
+                  trackId +
+                  '\', \'' +
+                  progId +
+                  '\')" class="shelf-track">' +
+                  books
+                    .map(function (b) {
+                      var isSaved = previewSavedIds.includes(b.id);
+                      var hasReal = Boolean(b.coverUrl && b.coverUrl.trim() !== '');
+                      return (
+                        '<article onclick="openPublicDetailModal(\'' +
+                        escapeHTML(b.id) +
+                        '\')" class="book-card">' +
+                        '<div class="book-cover-stage' +
+                        (hasReal ? ' has-real-cover' : '') +
+                        '">' +
+                        '<button type="button" onclick="togglePreviewSaved(\'' +
+                        escapeHTML(b.id) +
+                        '\', event)" style="background-color: ' +
+                        (isSaved ? 'var(--accent-bg)' : 'var(--bg-surface)') +
+                        '; color: ' +
+                        (isSaved ? 'var(--accent-fg)' : 'var(--ink-main)') +
+                        '; border-color: var(--border-main);" class="absolute top-2 right-2 z-10 w-6 h-6 border font-monoSpec text-xs font-bold flex items-center justify-center cursor-pointer">' +
+                        (isSaved ? '★' : '☆') +
+                        '</button>' +
+                        renderBookVisualMarkup(b) +
+                        '</div>' +
+                        '<div class="book-card-body">' +
+                        '<h3 class="book-card-title">' +
+                        escapeHTML(b.title) +
+                        '</h3>' +
+                        '<p class="book-card-subtitle">' +
+                        escapeHTML(formatBookSubtext(b)) +
+                        '</p>' +
+                        '<button type="button" onclick="event.stopPropagation(); openPublicDetailModal(\'' +
+                        escapeHTML(b.id) +
+                        '\')" class="neo-btn neo-btn-primary book-card-cta">Cek Buku &amp; Harga</button>' +
+                        '</div>' +
+                        '</article>'
+                      );
+                    })
+                    .join('') +
+                  '</div>' +
+                  '<div class="slide-progress-bg mt-2"><div id="' +
+                  progId +
+                  '" class="slide-progress-fill" style="width: 40%;"></div></div>'
+                : '<div style="background-color: var(--bg-surface); border-color: var(--border-main); color: var(--ink-muted);" class="border-2 border-dashed p-5 text-xs">Belum ada buku di rak <strong>' +
+                  escapeHTML(shelf.author) +
+                  '</strong>. Tambahkan buku melalui Dashboard Editor → Kelola Koleksi Buku.</div>';
+
+              return (
+                '<section class="mb-9">' +
+                '<div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b-2" style="border-color: var(--border-main);">' +
+                '<div>' +
+                '<div class="flex items-center gap-2">' +
+                '<h2 class="font-grotesk font-bold text-base sm:text-xl tracking-tight">' +
+                code +
+                ' / ' +
+                escapeHTML(shelf.author) +
+                '</h2>' +
+                '<span style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);" class="px-2 py-0.5 border font-monoSpec text-[11px] font-bold">' +
+                books.length +
+                ' Buku</span>' +
+                '</div>' +
+                '<p style="color: var(--ink-muted);" class="text-xs mt-0.5">' +
+                escapeHTML(shelf.tagline) +
+                '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" onclick="scrollShelfRow(\'' +
+                trackId +
+                '\', -1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-8 h-8 flex items-center justify-center text-sm" aria-label="Geser kiri">←</button>' +
+                '<button type="button" onclick="scrollShelfRow(\'' +
+                trackId +
+                '\', 1)" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-8 h-8 flex items-center justify-center text-sm" aria-label="Geser kanan">→</button>' +
+                '</div>' +
+                '</div>' +
+                trackBodyHTML +
+                '</section>'
+              );
+            })
+            .join('')
+        : '<div class="neo-box p-8 text-center"><p class="font-grotesk font-bold text-base mb-1">Buku tidak ditemukan</p><p style="color: var(--ink-muted);" class="text-xs">Coba kata kunci lain atau pilih "Semua Penulis".</p></div>';
+
+      // Clean Public Navbar: ONLY '← Back to Home' on left, '★ Tersimpan (N)' on right
+      mount.innerHTML =
+        '<div style="background-color: var(--bg-surface); border-color: var(--border-main);" class="border-b-3 px-3.5 py-3 sm:px-6">' +
+        '<div class="max-w-6xl mx-auto flex items-center justify-between gap-2.5">' +
+        '<a href="https://poptusias.carrd.co" target="_blank" rel="noopener" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-3 py-1.5 text-xs font-grotesk">← Back to Home</a>' +
+        '<button type="button" onclick="openPublicWishlistModal()" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs font-monoSpec flex items-center gap-1.5">' +
+        '<span>★ Tersimpan</span>' +
+        '<span style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);" class="px-1.5 border font-bold">(' +
+        previewSavedIds.length +
+        ')</span>' +
+        '</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="max-w-6xl w-full mx-auto px-3.5 py-5 sm:px-6 sm:py-7 flex-1">' +
+        '<section class="hero-standout-box p-4 sm:p-6 mb-7">' +
+        '<h1 class="font-grotesk text-2xl sm:text-3xl font-bold tracking-tight leading-tight">' +
+        escapeHTML(state.heroTitle) +
+        '</h1>' +
+        '<p style="color: var(--hero-sub);" class="text-xs sm:text-sm mt-1.5 mb-4">' +
+        escapeHTML(state.heroSubtext) +
+        '</p>' +
+        '<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">' +
+        authorPillsHTML +
+        '</div>' +
+        '<input type="text" value="' +
+        escapeHTML(previewSearchQuery) +
+        '" oninput="setPreviewSearchQuery(this.value)" placeholder="Cari judul buku, penulis, bahasa, atau toko..." style="background-color: var(--hero-input-bg); color: var(--hero-input-ink); border-color: #111111;" class="w-full border-2 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none" />' +
+        '</section>' +
+        carouselHTML +
+        shelvesHTML +
+        '</div>' +
+        '<footer style="background-color: var(--bg-surface); border-color: var(--border-main);" class="border-t-3 px-4 py-5 mt-8">' +
+        '<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--ink-muted);">' +
+        '<span class="font-monoSpec font-bold" style="color: var(--ink-main);">POPTUSIAS — FANTASY ARCHIVE</span>' +
+        '<span>Crafted by <a href="https://github.com/Poptusias/novel" target="_blank" rel="noopener" class="underline font-semibold" style="color: var(--ink-main);">Khatami</a> for <a href="https://poptusias.carrd.co" target="_blank" rel="noopener" class="underline font-semibold" style="color: var(--ink-main);">Poptusias</a></span>' +
+        '</div>' +
+        '</footer>';
+
+      visibleShelves.forEach(function (_, idx) {
+        updateShelfProgress('prev-shelf-track-' + idx, 'prev-shelf-prog-' + idx);
+      });
+
+      var carouselBox = document.getElementById('previewCarouselBox');
+      if (carouselBox) {
+        carouselBox.addEventListener(
+          'touchstart',
+          function (ev) {
+            touchStartX = ev.changedTouches[0].clientX;
+            previewSlidePaused = true;
+          },
+          { passive: true }
+        );
+        carouselBox.addEventListener(
+          'touchend',
+          function (ev) {
+            var diff = ev.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diff) > 40) {
+              goToPreviewSlide(diff < 0 ? previewSlideIdx + 1 : previewSlideIdx - 1);
+            }
+            previewSlidePaused = false;
+          },
+          { passive: true }
+        );
+      }
+
+      startAutoSlideTimer();
+    }
+
+    function openPublicDetailModal(bookId) {
+      var book = state.books.find(function (b) {
+        return b.id === bookId;
+      });
+      if (!book) return;
+
+      var hasPrimary = book.primaryUrl && book.primaryUrl.trim() !== '';
+      var hasShopee = book.shopeeUrl && book.shopeeUrl.trim() !== '';
+      var hasTokopedia = book.tokopediaUrl && book.tokopediaUrl.trim() !== '';
+      var hasPrice = book.price && book.price.trim() !== '';
+      var isSaved = previewSavedIds.includes(book.id);
+      var primaryBtnLabel =
+        book.storeName && book.storeName.trim() !== ''
+          ? 'Cek di ' + escapeHTML(book.storeName.trim())
+          : 'Buka Link Afiliasi';
+
+      var linksHTML = '';
+      if (hasPrimary || hasShopee || hasTokopedia) {
+        linksHTML =
+          '<div class="space-y-2 mt-4">' +
+          (hasPrimary
+            ? '<a href="' +
+              escapeHTML(book.primaryUrl) +
+              '" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-accent w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between"><span>🛒 ' +
+              primaryBtnLabel +
+              '</span><span>↗</span></a>'
+            : '') +
+          (hasShopee
+            ? '<a href="' +
+              escapeHTML(book.shopeeUrl) +
+              '" target="_blank" rel="noopener noreferrer" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between"><span>🧡 Cek di Shopee</span><span>↗</span></a>'
+            : '') +
+          (hasTokopedia
+            ? '<a href="' +
+              escapeHTML(book.tokopediaUrl) +
+              '" target="_blank" rel="noopener noreferrer" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between"><span>💚 Cek di Tokopedia</span><span>↗</span></a>'
+            : '') +
+          '</div>';
+      } else {
+        linksHTML =
+          '<div class="mt-4 p-3 border-2 border-dashed text-xs" style="border-color: var(--border-main); color: var(--ink-muted);">Link pembelian belum diisi pada Dashboard Editor.</div>';
+      }
+
+      document.getElementById('publicDetailModalBody').innerHTML =
+        '<div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-main);">' +
+        '<span class="font-monoSpec text-xs font-bold uppercase">' +
+        escapeHTML(book.author) +
+        '</span>' +
+        '<div class="flex items-center gap-1.5">' +
+        '<button type="button" onclick="togglePreviewSaved(\'' +
+        escapeHTML(book.id) +
+        '\'); openPublicDetailModal(\'' +
+        escapeHTML(book.id) +
+        '\');" style="background-color: ' +
+        (isSaved ? 'var(--accent-bg)' : 'var(--bg-surface)') +
+        '; color: ' +
+        (isSaved ? 'var(--accent-fg)' : 'var(--ink-main)') +
+        ';" class="neo-btn px-2.5 py-1 text-xs font-monoSpec">' +
+        (isSaved ? '★ Tersimpan' : '☆ Simpan') +
+        '</button>' +
+        '<button type="button" onclick="closePublicDetailModal()" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1 text-xs">✕ Tutup</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="flex gap-4 items-start">' +
+        '<div class="w-24 sm:w-28 aspect-[2/2.85] shrink-0 overflow-hidden">' +
+        renderBookVisualMarkup(book) +
+        '</div>' +
+        '<div class="flex-1 min-w-0">' +
+        '<h3 class="font-grotesk font-bold text-lg sm:text-xl leading-snug mb-1">' +
+        escapeHTML(book.title) +
+        '</h3>' +
+        '<p style="color: var(--ink-muted);" class="text-xs mb-2.5">' +
+        escapeHTML(formatBookSubtext(book)) +
+        '</p>' +
+        (hasPrice
+          ? '<span style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);" class="inline-block border-2 px-2.5 py-1 font-monoSpec text-xs sm:text-sm font-bold">Estimasi: ' +
+            escapeHTML(book.price) +
+            '</span>'
+          : '') +
+        '</div>' +
+        '</div>' +
+        (book.note
+          ? '<div class="mt-4 p-3 border-2 text-xs leading-relaxed" style="border-color: var(--border-main); background-color: var(--bg-subtle);"><strong class="font-monoSpec uppercase block mb-1">Catatan Edisi &amp; Urutan Baca:</strong>' +
+            escapeHTML(book.note) +
+            '</div>'
+          : '') +
+        linksHTML;
+
+      document.getElementById('publicDetailModal').classList.remove('hidden');
+    }
+
+    function closePublicDetailModal() {
+      document.getElementById('publicDetailModal').classList.add('hidden');
+    }
+
+    function openPublicWishlistModal() {
+      var savedBooks = state.books.filter(function (b) {
+        return previewSavedIds.includes(b.id);
+      });
+      var listHTML = savedBooks.length
+        ? savedBooks
+            .map(function (b) {
+              return (
+                '<div class="p-3 border-2 flex items-center justify-between gap-2" style="border-color: var(--border-main); background-color: var(--bg-subtle);">' +
+                '<div class="min-w-0"><div class="font-monoSpec text-[10px] uppercase" style="color: var(--ink-muted);">' +
+                escapeHTML(b.author) +
+                '</div><div class="font-grotesk font-bold text-sm truncate">' +
+                escapeHTML(b.title) +
+                '</div></div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" onclick="closePublicWishlistModal(); openPublicDetailModal(\'' +
+                escapeHTML(b.id) +
+                '\')" class="neo-btn neo-btn-accent px-2.5 py-1 text-xs">Cek</button>' +
+                '<button type="button" onclick="togglePreviewSaved(\'' +
+                escapeHTML(b.id) +
+                '\'); openPublicWishlistModal();" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2 py-1 text-xs">✕</button>' +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('')
+        : '<p style="color: var(--ink-muted);" class="text-xs text-center py-4">Belum ada buku yang disimpan. Klik ikon ☆ pada kartu buku untuk menyimpan.</p>';
+
+      document.getElementById('publicWishlistModalBody').innerHTML =
+        '<div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color: var(--border-main);">' +
+        '<span class="font-grotesk font-bold text-base">Daftar Buku Tersimpan (' +
+        savedBooks.length +
+        ')</span>' +
+        '<button type="button" onclick="closePublicWishlistModal()" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1 text-xs">✕ Tutup</button>' +
+        '</div>' +
+        '<div class="space-y-2.5">' +
+        listHTML +
+        '</div>';
+
+      document.getElementById('publicWishlistModal').classList.remove('hidden');
+    }
+
+    function closePublicWishlistModal() {
+      document.getElementById('publicWishlistModal').classList.add('hidden');
+    }
+
+    /* ==========================================================================
+       8. CLEAN STANDALONE index.html EXPORTER
+       (PURE STRING CONCATENATION — ZERO NESTED TEMPLATE LITERALS)
+       ========================================================================== */
+    function generateCleanPublicHTMLString() {
+      var safeJsonState = JSON.stringify(state, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      var out = [];
+
+      out.push('<!DOCTYPE html>');
+      out.push('<html lang="id" data-theme="' + escapeHTML(state.theme) + '">');
+      out.push('<head>');
+      out.push('  <meta charset="UTF-8" />');
+      out.push('  <meta name="viewport" content="width=device-width, initial-scale=1.0" />');
+      out.push('  <title>Poptusias — ' + escapeHTML(state.heroTitle) + '</title>');
+      out.push('  <meta name="description" content="' + escapeHTML(state.heroSubtext) + '" />');
+      out.push('  <script src="https://cdn.tailwindcss.com"><\/script>');
+      out.push('  <link rel="preconnect" href="https://fonts.googleapis.com" />');
+      out.push('  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />');
+      out.push('  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />');
+      out.push('  <script>');
+      out.push('    tailwind.config = {');
+      out.push('      theme: {');
+      out.push('        extend: {');
+      out.push('          fontFamily: {');
+      out.push('            grotesk: [\'"Space Grotesk"\', \'sans-serif\'],');
+      out.push('            sansBody: [\'"Plus Jakarta Sans"\', \'sans-serif\'],');
+      out.push('            monoSpec: [\'"JetBrains Mono"\', \'monospace\']');
+      out.push('          }');
+      out.push('        }');
+      out.push('      }');
+      out.push('    };');
+      out.push('  <\/script>');
+      out.push('  <style>');
+      out.push('    *, *::before, *::after { border-radius: 0px !important; box-sizing: border-box; }');
+      out.push('    :root, html[data-theme="white-yellow"] { --bg-page: #F7F6F1; --bg-surface: #FFFFFF; --bg-subtle: #EFECE4; --bg-studio: #EAE6DC; --ink-main: #111111; --ink-muted: #525252; --border-main: #111111; --shadow-main: #111111; --hero-bg: #FF5722; --hero-ink: #FFFFFF; --hero-sub: #FFF3ED; --hero-input-bg: #FFFFFF; --hero-input-ink: #111111; --accent-bg: #FFD23F; --accent-fg: #111111; --cta-bg: #111111; --cta-fg: #FFD23F; --cta-hover-bg: #FFD23F; --cta-hover-fg: #111111; }');
+      out.push('    html[data-theme="black-white"] { --bg-page: #0E0E0E; --bg-surface: #181818; --bg-subtle: #242424; --bg-studio: #202020; --ink-main: #F5F5F5; --ink-muted: #A8A8A8; --border-main: #F5F5F5; --shadow-main: #F5F5F5; --hero-bg: #1E1E1E; --hero-ink: #F5F5F5; --hero-sub: #CFCFCF; --hero-input-bg: #0E0E0E; --hero-input-ink: #F5F5F5; --accent-bg: #FFD23F; --accent-fg: #0E0E0E; --cta-bg: #F5F5F5; --cta-fg: #0E0E0E; --cta-hover-bg: #FFD23F; --cta-hover-fg: #0E0E0E; }');
+      out.push('    html[data-theme="white-black"] { --bg-page: #FFFFFF; --bg-surface: #F4F4F4; --bg-subtle: #EAEAEA; --bg-studio: #E4E4E4; --ink-main: #0A0A0A; --ink-muted: #555555; --border-main: #0A0A0A; --shadow-main: #0A0A0A; --hero-bg: #111111; --hero-ink: #FFFFFF; --hero-sub: #DCDCDC; --hero-input-bg: #FFFFFF; --hero-input-ink: #0A0A0A; --accent-bg: #FFD23F; --accent-fg: #0A0A0A; --cta-bg: #0A0A0A; --cta-fg: #FFFFFF; --cta-hover-bg: #FFD23F; --cta-hover-fg: #0A0A0A; }');
+      out.push('    body { background-color: var(--bg-page); color: var(--ink-main); font-family: "Plus Jakarta Sans", sans-serif; margin: 0; padding: 0; overflow-x: hidden; }');
+      out.push('    .neo-box { background-color: var(--bg-surface); border: 3px solid var(--border-main); box-shadow: 5px 5px 0px var(--shadow-main); }');
+      out.push('    .neo-box-sm { background-color: var(--bg-surface); border: 2px solid var(--border-main); box-shadow: 3px 3px 0px var(--shadow-main); }');
+      out.push('    .neo-box-lg { background-color: var(--bg-surface); border: 3px solid var(--border-main); box-shadow: 6px 6px 0px var(--shadow-main); }');
+      out.push('    .hero-standout-box { background-color: var(--hero-bg); color: var(--hero-ink); border: 3px solid var(--border-main); box-shadow: 6px 6px 0px var(--shadow-main); }');
+      out.push('    .neo-btn { border: 2px solid var(--border-main); box-shadow: 2px 2px 0px var(--shadow-main); font-family: "Space Grotesk", sans-serif; font-weight: 700; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease, color 0.12s ease; }');
+      out.push('    .neo-btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--shadow-main); }');
+      out.push('    .neo-btn-accent { background-color: var(--accent-bg); color: var(--accent-fg); }');
+      out.push('    .neo-btn-primary { background-color: var(--cta-bg); color: var(--cta-fg); }');
+      out.push('    .neo-btn-primary:hover { background-color: var(--cta-hover-bg); color: var(--cta-hover-fg); }');
+      out.push('    .featured-carousel-shell { border: 3px solid var(--border-main); box-shadow: 6px 6px 0px var(--shadow-main); overflow: hidden; position: relative; background-color: var(--bg-surface); }');
+      out.push('    .featured-carousel-track { display: flex; width: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }');
+      out.push('    .featured-slide { flex: 0 0 100%; width: 100%; display: grid; grid-template-columns: 1fr; }');
+      out.push('    @media (min-width: 768px) { .featured-slide { grid-template-columns: 1.25fr 0.95fr; } }');
+      out.push('    .slide-style-orange { background-color: #FF5722; color: #FFFFFF; }');
+      out.push('    .slide-style-dark { background-color: #141414; color: #F7F6F1; }');
+      out.push('    .slide-style-yellow { background-color: #FFD23F; color: #111111; }');
+      out.push('    .featured-art-frame { border: 3px solid #111111; box-shadow: 5px 5px 0px #111111; background-color: #FFFFFF; position: relative; overflow: hidden; aspect-ratio: 4 / 3; width: 100%; max-width: 290px; }');
+      out.push('    .featured-floating-pill { position: absolute; bottom: -10px; left: -8px; transform: rotate(-3deg); border: 2px solid #111111; box-shadow: 3px 3px 0px #111111; padding: 4px 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 11px; z-index: 5; }');
+      out.push('    .shelf-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 6px 12px 2px; scroll-padding-left: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }');
+      out.push('    .shelf-track::-webkit-scrollbar { display: none; }');
+      out.push('    .book-card { flex: 0 0 calc(46% - 6px); min-width: calc(46% - 6px); scroll-snap-align: start; background-color: var(--bg-surface); border: 3px solid var(--border-main); box-shadow: 4px 4px 0px var(--shadow-main); display: flex; flex-direction: column; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease; }');
+      out.push('    @media (min-width: 768px) { .book-card { flex: 0 0 calc((100% - 28px) / 3); min-width: calc((100% - 28px) / 3); } }');
+      out.push('    @media (min-width: 1024px) { .book-card { flex: 0 0 calc((100% - 42px) / 4); min-width: calc((100% - 42px) / 4); } }');
+      out.push('    .book-card:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5.5px 5.5px 0px var(--shadow-main); }');
+      out.push('    .book-cover-stage { aspect-ratio: 3 / 3.85; width: 100%; padding: 12px; background-color: var(--bg-studio); background-image: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 76%, rgba(0,0,0,0.08) 76.5%, rgba(0,0,0,0.03) 100%); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }');
+      out.push('    .book-cover-stage.has-real-cover { padding: 0; }');
+      out.push('    .book-3d-mockup { height: 100%; aspect-ratio: 2 / 2.85; position: relative; display: flex; filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.34)); transition: transform 0.16s ease; }');
+      out.push('    .book-card:hover .book-3d-mockup { transform: translateY(-2px) rotate(-1deg) scale(1.02); }');
+      out.push('    .book-3d-board { width: 100%; height: 100%; border: 1.5px solid #111111; position: relative; overflow: hidden; background-color: #161616; z-index: 2; }');
+      out.push('    .book-3d-crease { position: absolute; inset: 0 auto 0 0; width: 7px; background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(255,255,255,0.24) 38%, rgba(0,0,0,0.38) 70%, transparent 100%); z-index: 3; pointer-events: none; }');
+      out.push('    .book-3d-page-edge { position: absolute; top: 2px; right: -4px; bottom: 2px; width: 4px; background: repeating-linear-gradient(90deg, #F7F5EE 0px, #F7F5EE 1px, #CFCAC0 1px, #CFCAC0 2px); border-top: 1.5px solid #111111; border-right: 1.5px solid #111111; border-bottom: 1.5px solid #111111; z-index: 1; }');
+      out.push('    .book-card-body { border-top: 2px solid var(--border-main); padding: 10px 11px 11px; flex: 1; display: flex; flex-direction: column; text-align: left; }');
+      out.push('    @media (min-width: 768px) { .book-card-body { padding: 12px 14px 14px; } }');
+      out.push('    .book-card-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; margin: 0; }');
+      out.push('    .book-card-subtitle { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 4px 0 10px; line-height: 1.35; }');
+      out.push('    .book-card-cta { margin-top: auto; width: 100%; padding: 8px 10px; font-size: 12px; text-align: center; display: block; }');
+      out.push('    .slide-progress-bg { height: 6px; width: 100%; background-color: var(--bg-subtle); border: 2px solid var(--border-main); position: relative; overflow: hidden; }');
+      out.push('    .slide-progress-fill { height: 100%; background-color: var(--accent-bg); transition: width 0.15s ease, transform 0.15s ease; }');
+      out.push('    .no-scrollbar::-webkit-scrollbar { display: none; }');
+      out.push('    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }');
+      out.push('  </style>');
+      out.push('</head>');
+      out.push('<body class="min-h-screen flex flex-col">');
+      out.push('  <header style="background-color: var(--bg-surface); border-color: var(--border-main);" class="sticky top-0 z-30 border-b-3 px-3.5 py-3 sm:px-6">');
+      out.push('    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2.5">');
+      out.push('      <a href="https://poptusias.carrd.co" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-3 py-1.5 text-xs font-grotesk">← Back to Home</a>');
+      out.push('      <button type="button" onclick="openWishlistModal()" style="background-color: var(--bg-surface); color: var(--ink-main);" class="neo-btn px-2.5 py-1.5 text-xs font-monoSpec flex items-center gap-1.5">');
+      out.push('        <span>★ Tersimpan</span>');
+      out.push('        <span id="savedCounterBadge" style="background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);" class="px-1.5 border font-bold">(0)</span>');
+      out.push('      </button>');
+      out.push('    </div>');
+      out.push('  </header>');
+      out.push('  <main class="max-w-6xl w-full mx-auto px-3.5 py-5 sm:px-6 sm:py-7 flex-1">');
+      out.push('    <section class="hero-standout-box p-4 sm:p-6 mb-7">');
+      out.push('      <h1 id="publicHeroTitle" class="font-grotesk text-2xl sm:text-3xl font-bold tracking-tight leading-tight">' + escapeHTML(state.heroTitle) + '</h1>');
+      out.push('      <p id="publicHeroSubtext" style="color: var(--hero-sub);" class="text-xs sm:text-sm mt-1.5 mb-4">' + escapeHTML(state.heroSubtext) + '</p>');
+      out.push('      <div id="authorFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>');
+      out.push('      <input type="text" oninput="handleSearch(this.value)" placeholder="Cari judul buku, penulis, bahasa, atau toko..." style="background-color: var(--hero-input-bg); color: var(--hero-input-ink); border-color: #111111;" class="w-full border-2 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none" />');
+      out.push('    </section>');
+      out.push('    <div id="featuredCarouselContainer"></div>');
+      out.push('    <div id="shelvesContainer"></div>');
+      out.push('  </main>');
+      out.push('  <footer style="background-color: var(--bg-surface); border-color: var(--border-main);" class="border-t-3 px-4 py-5 mt-8">');
+      out.push('    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--ink-muted);">');
+      out.push('      <span class="font-monoSpec font-bold" style="color: var(--ink-main);">POPTUSIAS — FANTASY ARCHIVE</span>');
+      out.push('      <span>Crafted by <a href="https://github.com/Poptusias/novel" target="_blank" rel="noopener" class="underline font-semibold" style="color: var(--ink-main);">Khatami</a> for <a href="https://poptusias.carrd.co" target="_blank" rel="noopener" class="underline font-semibold" style="color: var(--ink-main);">Poptusias</a></span>');
+      out.push('    </div>');
+      out.push('  </footer>');
+      out.push('  <div id="bookDetailModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) closeBookModal()">');
+      out.push('    <div class="neo-box-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-6" style="background-color: var(--bg-surface);"><div id="bookDetailModalContent"></div></div>');
+      out.push('  </div>');
+      out.push('  <div id="wishlistModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) closeWishlistModal()">');
+      out.push('    <div class="neo-box-lg w-full max-w-md max-h-[85vh] overflow-y-auto p-4 sm:p-6" style="background-color: var(--bg-surface);"><div id="wishlistModalContent"></div></div>');
+      out.push('  </div>');
+      out.push('  <div id="publicToast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden neo-box-sm px-4 py-2 font-monoSpec text-xs font-bold" style="background-color: var(--accent-bg); color: var(--accent-fg);"></div>');
+      out.push('  <script id="poptusias-data" type="application/json">' + safeJsonState + '<\/script>');
+      out.push('  <script>');
+      out.push('    var APP_DATA = JSON.parse(document.getElementById("poptusias-data").textContent);');
+      out.push('    var selectedAuthor = "ALL";');
+      out.push('    var searchQuery = "";');
+      out.push('    var savedIds = [];');
+      out.push('    var slideIdx = 0;');
+      out.push('    var slideTimer = null;');
+      out.push('    var slidePaused = false;');
+      out.push('    var touchStartX = 0;');
+      out.push('    try { savedIds = JSON.parse(localStorage.getItem("poptusias_public_saved_v3") || "[]") || []; } catch (e) {}');
+      out.push('    function escapeHTML(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\'/g, "&#39;"); }');
+      out.push('    function formatBookSubtext(b) { var l = (b.language || "").trim(); var s = (b.storeName || "").trim(); return (l && s) ? (l + " • " + s) : (l || s || "Bhs. Inggris • Periplus"); }');
+      out.push('    function showToast(msg) { var el = document.getElementById("publicToast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(window._pt); window._pt = setTimeout(function() { el.classList.add("hidden"); }, 2400); }');
+      out.push('    ' + getBookEmblemConfig.toString());
+      out.push('    ' + buildEditorialCoverSVG.toString());
+      out.push('    ' + renderBookVisualMarkup.toString());
+      out.push('    ' + buildShowcaseSlideSVG.toString());
+      out.push('    ' + renderShowcaseVisualHTML.toString());
+      out.push('    function toggleSavedBook(id, e) { if (e) e.stopPropagation(); var i = savedIds.indexOf(id); var b = APP_DATA.books.find(function(x) { return x.id === id; }); if (i === -1) { savedIds.push(id); showToast("Disimpan: " + (b ? b.title : "Buku")); } else { savedIds.splice(i, 1); showToast("Dihapus dari tersimpan"); } try { localStorage.setItem("poptusias_public_saved_v3", JSON.stringify(savedIds)); } catch (err) {} document.getElementById("savedCounterBadge").textContent = "(" + savedIds.length + ")"; renderShelves(); }');
+      out.push('    function selectAuthor(authorName) { selectedAuthor = authorName; renderAuthorPills(); renderShelves(); }');
+      out.push('    function handleSearch(val) { searchQuery = val; renderShelves(); }');
+      out.push('    function renderAuthorPills() { var bar = document.getElementById("authorFilterBar"); var pills = [{ id: "ALL", label: "Semua Penulis" }].concat(APP_DATA.shelves.map(function(s) { return { id: s.author, label: s.author }; })); bar.innerHTML = pills.map(function(p) { var a = selectedAuthor === p.id; return "<button type=\\"button\\" onclick=\\"selectAuthor(\'" + escapeHTML(p.id) + "\')\\" style=\\"background-color: " + (a ? "#FFD23F" : "#FFFFFF") + "; color: #111111; border-color: #111111; box-shadow: 2px 2px 0px #111111;\\" class=\\"border-2 px-3 py-1.5 font-grotesk font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-transform active:translate-y-0.5\\">" + escapeHTML(p.label) + "</button>"; }).join(""); }');
+      out.push('    function goToSlide(idx) { if (!APP_DATA.slides || !APP_DATA.slides.length) return; slideIdx = (idx + APP_DATA.slides.length) % APP_DATA.slides.length; var track = document.getElementById("publicFeaturedTrack"); if (track) track.style.transform = "translateX(-" + (slideIdx * 100) + "%)"; var dots = document.querySelectorAll(".pub-slide-dot"); for (var i = 0; i < dots.length; i++) { var c = i === slideIdx; dots[i].style.backgroundColor = c ? "var(--accent-bg)" : "var(--bg-surface)"; dots[i].style.width = c ? "26px" : "10px"; } }');
+      out.push('    function renderCarousel() { var box = document.getElementById("featuredCarouselContainer"); if (!APP_DATA.sliderEnabled || !APP_DATA.slides || !APP_DATA.slides.length) { box.innerHTML = ""; return; } var slidesHTML = APP_DATA.slides.map(function(s) { var cls = s.style === "dark" ? "slide-style-dark" : (s.style === "yellow" ? "slide-style-yellow" : "slide-style-orange"); var pBg = s.style === "yellow" ? "#111111" : "#FFD23F"; var pInk = s.style === "yellow" ? "#FFD23F" : "#111111"; var cBg = s.style === "yellow" ? "#111111" : "#FFD23F"; var cInk = s.style === "yellow" ? "#FFFFFF" : "#111111"; return "<div class=\\"featured-slide " + cls + " p-4 sm:p-6 gap-4 items-center\\"><div class=\\"flex flex-col items-start text-left\\"><span style=\\"background-color: " + pBg + "; color: " + pInk + "; border-color: #111111;\\" class=\\"inline-block border-2 px-2.5 py-0.5 font-monoSpec text-[10px] font-bold uppercase tracking-wider mb-2.5\\">" + escapeHTML(s.badge) + "</span><h2 class=\\"font-grotesk text-xl sm:text-2xl font-bold leading-tight mb-2\\">" + escapeHTML(s.headline) + "</h2><p class=\\"text-xs sm:text-sm opacity-90 leading-relaxed mb-4 max-w-xl\\">" + escapeHTML(s.description) + "</p><a href=\\"" + escapeHTML(s.productUrl || "#") + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" style=\\"background-color: " + cBg + "; color: " + cInk + "; border-color: #111111; box-shadow: 3px 3px 0px #111111;\\" class=\\"inline-flex items-center gap-2 border-2 px-4 py-2 font-grotesk font-bold text-xs sm:text-sm transition-transform hover:-translate-y-0.5\\"><span>" + escapeHTML(s.ctaLabel) + "</span></a></div><div class=\\"flex items-center justify-center\\"><div class=\\"relative w-full max-w-[280px] p-1\\"><div class=\\"featured-art-frame\\">" + renderShowcaseVisualHTML(s) + "</div><div class=\\"featured-floating-pill\\" style=\\"background-color: #FFD23F; color: #111111;\\">" + escapeHTML(s.pillText || "Pilihan Poptusias") + "</div></div></div></div>"; }).join(""); var dotsHTML = APP_DATA.slides.map(function(_, i) { var c = i === 0; return "<button type=\\"button\\" onclick=\\"goToSlide(" + i + ")\\" class=\\"pub-slide-dot h-2.5 border border-[#111111] cursor-pointer transition-all\\" style=\\"background-color: " + (c ? "var(--accent-bg)" : "var(--bg-surface)") + "; width: " + (c ? "26px" : "10px") + ";\\" aria-label=\\"Slide " + (i + 1) + "\\"></button>"; }).join(""); box.innerHTML = "<section id=\\"pubCarouselShell\\" onmouseenter=\\"slidePaused=true\\" onmouseleave=\\"slidePaused=false\\" class=\\"featured-carousel-shell mb-8\\"><div id=\\"publicFeaturedTrack\\" class=\\"featured-carousel-track\\">" + slidesHTML + "</div><div style=\\"background-color: var(--bg-surface); border-color: var(--border-main);\\" class=\\"border-t-2 px-3.5 py-2 flex items-center justify-between gap-2\\"><div class=\\"flex items-center gap-1.5\\">" + dotsHTML + "</div><div class=\\"flex items-center gap-1.5\\"><button type=\\"button\\" onclick=\\"goToSlide(slideIdx - 1)\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-7 h-7 flex items-center justify-center text-xs\\">←</button><button type=\\"button\\" onclick=\\"goToSlide(slideIdx + 1)\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-7 h-7 flex items-center justify-center text-xs\\">→</button></div></div></section>"; var shell = document.getElementById("pubCarouselShell"); if (shell) { shell.addEventListener("touchstart", function(ev) { touchStartX = ev.changedTouches[0].clientX; slidePaused = true; }, { passive: true }); shell.addEventListener("touchend", function(ev) { var d = ev.changedTouches[0].clientX - touchStartX; if (Math.abs(d) > 40) goToSlide(d < 0 ? slideIdx + 1 : slideIdx - 1); slidePaused = false; }, { passive: true }); } if (APP_DATA.slides.length > 1) { slideTimer = setInterval(function() { if (!slidePaused) goToSlide(slideIdx + 1); }, 4500); } }');
+      out.push('    function scrollShelf(tid, dir) { var t = document.getElementById(tid); if (t) t.scrollBy({ left: dir * Math.max(220, t.clientWidth * 0.85), behavior: "smooth" }); }');
+      out.push('    function syncProgress(tid, pid) { var t = document.getElementById(tid); var b = document.getElementById(pid); if (!t || !b) return; var max = t.scrollWidth - t.clientWidth; if (max <= 0) { b.style.width = "100%"; b.style.transform = "translateX(0%)"; return; } var vis = Math.max(0.2, t.clientWidth / t.scrollWidth); var scr = t.scrollLeft / max; var w = vis * 100; b.style.width = w + "%"; b.style.transform = "translateX(" + (scr * ((100 - w) / w) * 100) + "%)"; }');
+      out.push('    function renderShelves() { var q = searchQuery.toLowerCase().trim(); var visibleShelves = APP_DATA.shelves.filter(function(s) { if (selectedAuthor !== "ALL" && s.author !== selectedAuthor) return false; if (!q) return true; var sMatch = s.author.toLowerCase().includes(q) || s.tagline.toLowerCase().includes(q); var bMatch = APP_DATA.books.some(function(b) { return b.author === s.author && (b.title.toLowerCase().includes(q) || formatBookSubtext(b).toLowerCase().includes(q)); }); return sMatch || bMatch; }); var box = document.getElementById("shelvesContainer"); if (!visibleShelves.length) { box.innerHTML = "<div class=\\"neo-box p-8 text-center\\"><p class=\\"font-grotesk font-bold text-base mb-1\\">Buku tidak ditemukan</p><p style=\\"color: var(--ink-muted);\\" class=\\"text-xs\\">Coba kata kunci lain atau pilih Semua Penulis.</p></div>"; return; } box.innerHTML = visibleShelves.map(function(shelf, idx) { var allIdx = APP_DATA.shelves.findIndex(function(x) { return x.id === shelf.id; }); var code = String(allIdx + 1).padStart(2, "0"); var books = APP_DATA.books.filter(function(b) { if (b.author !== shelf.author) return false; if (!q || shelf.author.toLowerCase().includes(q)) return true; return b.title.toLowerCase().includes(q) || formatBookSubtext(b).toLowerCase().includes(q); }); var tid = "pub-track-" + idx; var pid = "pub-prog-" + idx; var body = books.length ? ("<div id=\\"" + tid + "\\" onscroll=\\"syncProgress(\'" + tid + "\', \'" + pid + "\')\\" class=\\"shelf-track\\">" + books.map(function(b) { var isSaved = savedIds.includes(b.id); var hasReal = Boolean(b.coverUrl && b.coverUrl.trim() !== ""); return "<article onclick=\\"openBookModal(\'" + escapeHTML(b.id) + "\')\\" class=\\"book-card\\"><div class=\\"book-cover-stage" + (hasReal ? " has-real-cover" : "") + "\\"><button type=\\"button\\" onclick=\\"toggleSavedBook(\'" + escapeHTML(b.id) + "\', event)\\" style=\\"background-color: " + (isSaved ? "var(--accent-bg)" : "var(--bg-surface)") + "; color: " + (isSaved ? "var(--accent-fg)" : "var(--ink-main)") + "; border-color: var(--border-main);\\" class=\\"absolute top-2 right-2 z-10 w-6 h-6 border font-monoSpec text-xs font-bold flex items-center justify-center cursor-pointer\\">" + (isSaved ? "★" : "☆") + "</button>" + renderBookVisualMarkup(b) + "</div><div class=\\"book-card-body\\"><h3 class=\\"book-card-title\\">" + escapeHTML(b.title) + "</h3><p class=\\"book-card-subtitle\\">" + escapeHTML(formatBookSubtext(b)) + "</p><button type=\\"button\\" onclick=\\"event.stopPropagation(); openBookModal(\'" + escapeHTML(b.id) + "\')\\" class=\\"neo-btn neo-btn-primary book-card-cta\\">Cek Buku &amp; Harga</button></div></article>"; }).join("") + "</div><div class=\\"slide-progress-bg mt-2\\"><div id=\\"" + pid + "\\" class=\\"slide-progress-fill\\" style=\\"width: 40%;\\"></div></div>") : "<div style=\\"background-color: var(--bg-surface); border-color: var(--border-main); color: var(--ink-muted);\\" class=\\"border-2 border-dashed p-5 text-xs\\">Koleksi buku untuk <strong>" + escapeHTML(shelf.author) + "</strong> akan segera hadir.</div>"; return "<section class=\\"mb-9\\"><div class=\\"flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b-2\\" style=\\"border-color: var(--border-main);\\"><div><div class=\\"flex items-center gap-2\\"><h2 class=\\"font-grotesk font-bold text-base sm:text-xl tracking-tight\\">" + code + " / " + escapeHTML(shelf.author) + "</h2><span style=\\"background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);\\" class=\\"px-2 py-0.5 border font-monoSpec text-[11px] font-bold\\">" + books.length + " Buku</span></div><p style=\\"color: var(--ink-muted);\\" class=\\"text-xs mt-0.5\\">" + escapeHTML(shelf.tagline) + "</p></div><div class=\\"flex items-center gap-1.5 shrink-0\\"><button type=\\"button\\" onclick=\\"scrollShelf(\'" + tid + "\', -1)\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-8 h-8 flex items-center justify-center text-sm\\">←</button><button type=\\"button\\" onclick=\\"scrollShelf(\'" + tid + "\', 1)\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-8 h-8 flex items-center justify-center text-sm\\">→</button></div></div>" + body + "</section>"; }).join(""); visibleShelves.forEach(function(_, i) { syncProgress("pub-track-" + i, "pub-prog-" + i); }); }');
+      out.push('    function openBookModal(id) { var b = APP_DATA.books.find(function(x) { return x.id === id; }); if (!b) return; var hasP = b.primaryUrl && b.primaryUrl.trim() !== ""; var hasS = b.shopeeUrl && b.shopeeUrl.trim() !== ""; var hasT = b.tokopediaUrl && b.tokopediaUrl.trim() !== ""; var hasPrice = b.price && b.price.trim() !== ""; var isSaved = savedIds.includes(b.id); var storeBtn = b.storeName && b.storeName.trim() !== "" ? ("Cek di " + escapeHTML(b.storeName.trim())) : "Buka Link Afiliasi"; var links = (hasP || hasS || hasT) ? ("<div class=\\"space-y-2 mt-4\\">" + (hasP ? "<a href=\\"" + escapeHTML(b.primaryUrl) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" class=\\"neo-btn neo-btn-accent w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between\\"><span>🛒 " + storeBtn + "</span><span>↗</span></a>" : "") + (hasS ? "<a href=\\"" + escapeHTML(b.shopeeUrl) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between\\"><span>🧡 Cek di Shopee</span><span>↗</span></a>" : "") + (hasT ? "<a href=\\"" + escapeHTML(b.tokopediaUrl) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn w-full py-2.5 px-4 text-xs sm:text-sm flex items-center justify-between\\"><span>💚 Cek di Tokopedia</span><span>↗</span></a>" : "") + "</div>") : "<div class=\\"mt-4 p-3 border-2 border-dashed text-xs\\" style=\\"border-color: var(--border-main); color: var(--ink-muted);\\">Link pembelian untuk buku ini sedang diperbarui.</div>"; document.getElementById("bookDetailModalContent").innerHTML = "<div class=\\"flex items-center justify-between pb-3 mb-4 border-b-2\\" style=\\"border-color: var(--border-main);\\"><span class=\\"font-monoSpec text-xs font-bold uppercase\\">" + escapeHTML(b.author) + "</span><div class=\\"flex items-center gap-1.5\\"><button type=\\"button\\" onclick=\\"toggleSavedBook(\'" + escapeHTML(b.id) + "\'); openBookModal(\'" + escapeHTML(b.id) + "\');\\" style=\\"background-color: " + (isSaved ? "var(--accent-bg)" : "var(--bg-surface)") + "; color: " + (isSaved ? "var(--accent-fg)" : "var(--ink-main)") + ";\\" class=\\"neo-btn px-2.5 py-1 text-xs font-monoSpec\\">" + (isSaved ? "★ Tersimpan" : "☆ Simpan") + "</button><button type=\\"button\\" onclick=\\"closeBookModal()\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn px-2.5 py-1 text-xs\\">✕ Tutup</button></div></div><div class=\\"flex gap-4 items-start\\"><div class=\\"w-24 sm:w-28 aspect-[2/2.85] shrink-0 overflow-hidden\\">" + renderBookVisualMarkup(b) + "</div><div class=\\"flex-1 min-w-0\\"><h3 class=\\"font-grotesk font-bold text-lg sm:text-xl leading-snug mb-1\\">" + escapeHTML(b.title) + "</h3><p style=\\"color: var(--ink-muted);\\" class=\\"text-xs mb-2.5\\">" + escapeHTML(formatBookSubtext(b)) + "</p>" + (hasPrice ? "<span style=\\"background-color: var(--accent-bg); color: var(--accent-fg); border-color: var(--border-main);\\" class=\\"inline-block border-2 px-2.5 py-1 font-monoSpec text-xs sm:text-sm font-bold\\">Estimasi: " + escapeHTML(b.price) + "</span>" : "") + "</div></div>" + (b.note ? "<div class=\\"mt-4 p-3 border-2 text-xs leading-relaxed\\" style=\\"border-color: var(--border-main); background-color: var(--bg-subtle);\\"><strong class=\\"font-monoSpec uppercase block mb-1\\">Catatan Edisi &amp; Urutan Baca:</strong>" + escapeHTML(b.note) + "</div>" : "") + links; document.getElementById("bookDetailModal").classList.remove("hidden"); }');
+      out.push('    function closeBookModal() { document.getElementById("bookDetailModal").classList.add("hidden"); }');
+      out.push('    function openWishlistModal() { var list = APP_DATA.books.filter(function(b) { return savedIds.includes(b.id); }); var items = list.length ? list.map(function(b) { return "<div class=\\"p-3 border-2 flex items-center justify-between gap-2\\" style=\\"border-color: var(--border-main); background-color: var(--bg-subtle);\\"><div class=\\"min-w-0\\"><div class=\\"font-monoSpec text-[10px] uppercase\\" style=\\"color: var(--ink-muted);\\">" + escapeHTML(b.author) + "</div><div class=\\"font-grotesk font-bold text-sm truncate\\">" + escapeHTML(b.title) + "</div></div><div class=\\"flex items-center gap-1.5 shrink-0\\"><button type=\\"button\\" onclick=\\"closeWishlistModal(); openBookModal(\'" + escapeHTML(b.id) + "\')\\" class=\\"neo-btn neo-btn-accent px-2.5 py-1 text-xs\\">Cek</button><button type=\\"button\\" onclick=\\"toggleSavedBook(\'" + escapeHTML(b.id) + "\'); openWishlistModal();\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn px-2 py-1 text-xs\\">✕</button></div></div>"; }).join("") : "<p style=\\"color: var(--ink-muted);\\" class=\\"text-xs text-center py-4\\">Belum ada buku yang disimpan.</p>"; document.getElementById("wishlistModalContent").innerHTML = "<div class=\\"flex items-center justify-between pb-3 mb-4 border-b-2\\" style=\\"border-color: var(--border-main);\\"><span class=\\"font-grotesk font-bold text-base\\">Daftar Buku Tersimpan (" + list.length + ")</span><button type=\\"button\\" onclick=\\"closeWishlistModal()\\" style=\\"background-color: var(--bg-surface); color: var(--ink-main);\\" class=\\"neo-btn px-2.5 py-1 text-xs\\">✕ Tutup</button></div><div class=\\"space-y-2.5\\">" + items + "</div>"; document.getElementById("wishlistModal").classList.remove("hidden"); }');
+      out.push('    function closeWishlistModal() { document.getElementById("wishlistModal").classList.add("hidden"); }');
+      out.push('    window.addEventListener("DOMContentLoaded", function() { document.getElementById("savedCounterBadge").textContent = "(" + savedIds.length + ")"; renderAuthorPills(); renderCarousel(); renderShelves(); });');
+      out.push('  <\/script>');
+      out.push('</body>');
+      out.push('</html>');
+
+      return out.join('\n');
+    }
+
+    function downloadCleanPublicHTML() {
+      var htmlString = generateCleanPublicHTMLString();
+      var blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File index.html (Publik Bersih) siap diunggah ke GitHub!');
+    }
+
+    window.addEventListener('DOMContentLoaded', initStudio);
+  </script>
+</body>
+</html>
